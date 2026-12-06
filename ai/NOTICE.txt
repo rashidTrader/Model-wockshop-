@@ -1,0 +1,12 @@
+On-device AI files used by Model Workshop's "Photo to 3D".
+
+depth.0.wasm + depth.1.wasm
+  Two parts of one ONNX model file (join them in order).
+  Depth Anything V2 Small, by the Depth Anything V2 authors (Yang et al., 2024).
+  License: Apache License 2.0. https://github.com/DepthAnything/Depth-Anything-V2
+  ONNX export: fabio-sim/Depth-Anything-ONNX (release v2.0.0, depth_anything_v2_vits_dynamic.onnx).
+  Changed for this app: weights quantized to 8-bit (onnxruntime dynamic quantization), then split in two.
+
+ort.wasm.min.mjs, ort-wasm-simd-threaded.mjs, ort-wasm-simd-threaded.wasm
+  ONNX Runtime Web 1.20.1, Copyright (c) Microsoft Corporation. License: MIT.
+  https://github.com/microsoft/onnxruntime
