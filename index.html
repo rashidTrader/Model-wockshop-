@@ -264,10 +264,10 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
 .shot.add svg{color:var(--acc)}
 .p3sel{gap:6px}
 .p3sel .b.on{background:color-mix(in srgb,var(--acc) 16%,var(--bg));border-color:var(--acc);color:var(--ink);font-weight:600}
-.p3kind{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.p3kind{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.p3kind .b{grid-column:span 2}.p3kind [data-k=pro],.p3kind [data-k=ai]{grid-column:span 3}
 .p3kind [data-k=ai],.p3kind [data-k=pro]{font-weight:600}
-.p3kind [data-k=pro] small{display:block;font-weight:500;font-size:11px;opacity:.75}
-@media(min-width:761px){.p3kind{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.p3kind [data-k=pro] small,.p3kind [data-k=ai] small{display:block;font-weight:500;font-size:11px;opacity:.75}
+.p3kind [data-k=pro]{border-width:2px}
 .p3-body:has(#p3-pro:not([hidden])){min-height:0;place-items:stretch}
 .p3ai.pro{display:none}
 .p3pro{position:relative;width:100%;padding:14px;display:grid;gap:10px;align-content:start;background:var(--soft)}
@@ -279,7 +279,21 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
 .pps.ok i{background:#16a34a;color:#fff}.pps.bad{border-color:#dc2626}.pps.bad i{background:#dc2626;color:#fff}
 #p3-proMsg{margin:0;font-size:14px;line-height:1.45}
 #p3-proGo{height:46px;font-size:16px;justify-self:start;padding:0 20px}
-.p3hf summary{cursor:pointer;font-size:13px;color:var(--mute)}.p3hf .in{margin-top:6px}.p3hf small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.p3hf summary{cursor:pointer;font-size:14px;font-weight:600}.p3hf small{display:block;color:var(--mute);font-size:12.5px;margin-top:6px;line-height:1.45}
+.p3hf ol{margin:8px 0 6px;padding-left:22px;font-size:13.5px;line-height:1.55}.p3hf a{color:inherit;font-weight:600}
+.p3hfRow{display:flex;gap:6px}.p3hfRow .in{flex:1;min-width:0}
+.p3off{display:grid;gap:8px;padding:14px;border-radius:12px;background:var(--bg);border:2px solid var(--acc)}
+.p3off b{font-size:16px}.p3off p{margin:0;font-size:14px;line-height:1.45}.p3off small{color:var(--mute);font-size:12.5px;word-break:break-all}
+.p3off .b{justify-self:start;text-decoration:none;height:46px;display:inline-flex;align-items:center;padding:0 20px;font-size:16px}
+.p3on{display:grid;gap:10px}
+.p3engs{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:13px}
+.p3engs li{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;padding:7px 9px;border-radius:9px;background:var(--bg);border:1px solid var(--line)}
+.p3engs li span{color:var(--mute);font-size:12px}.p3engs li em{margin-left:auto;font-style:normal;color:var(--mute)}
+.p3engs li.run{border-color:var(--acc)}.p3engs li.run em{color:var(--ink);font-weight:600}
+.p3engs li.ok{border-color:light-dark(#15803d,#4ade80)}.p3engs li.ok em{color:light-dark(#15803d,#4ade80);font-weight:600}.p3engs li.bad em{color:light-dark(#b45309,#fbbf24)}
+.p3engRow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+#p3-proSkip{background:var(--bg);border:1px solid var(--line);height:46px;padding:0 16px}
+#p3-again{justify-self:start}
 .p3{overflow-y:auto}
 .p3>.p3-body{flex:1 0 auto}
 .p3-body:has(#p3-prev:not([hidden])){min-height:min(44vh,420px)}
@@ -301,7 +315,7 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
 .p3kind .b{height:auto;min-height:38px;white-space:normal;line-height:1.2;padding:6px}
 .p3kind .b.on{background:color-mix(in srgb,var(--acc) 16%,var(--bg));border-color:var(--acc);color:var(--ink);font-weight:600}
 .p3busy{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 70%,transparent);font-weight:600}
-@media(max-width:760px){.p3kind{grid-template-columns:1fr 1fr}.p3kind [data-k=ai],.p3kind [data-k=pro]{grid-column:1/-1}.p3sel label{display:none}}
+@media(max-width:760px){.p3sel label{display:none}}
 .snd{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:36;width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);padding:14px 16px;display:grid;gap:10px}
 .snd .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .snd label.b{display:inline-flex;align-items:center;cursor:pointer}
@@ -856,11 +870,27 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
     <video id="p3-video" playsinline muted hidden></video>
     <div class="p3stage" id="p3-stage" hidden><canvas id="p3-img"></canvas><canvas id="p3-draw"></canvas></div>
     <div class="p3pro" id="p3-pro" hidden>
-      <div class="pps" id="pps1"><i>1</i><span><b>AI cleans your photo</b><small>cuts out the object and makes a clean picture</small></span><img id="p3-proImg" alt="The cleaned picture" hidden></div>
-      <div class="pps" id="pps2"><i>2</i><span><b>AI builds the whole 3D model</b><small>with its back side and colours, from that picture</small></span></div>
-      <p id="p3-proMsg">A big free AI on the internet makes the full model, like Tripo. It takes about 1 to 3 minutes.</p>
-      <button class="b pri" id="p3-proGo">☁️ Start Pro AI</button>
-      <details class="p3hf"><summary>Free Hugging Face key (optional: more tries per day)</summary><input class="in" id="p3-hf" type="password" autocomplete="off" spellcheck="false" placeholder="hf_…" aria-label="Hugging Face key"><small>Kept only on this phone. Make one free: huggingface.co → Settings → Access Tokens → Read.</small></details>
+      <div class="p3off" id="p3-off" hidden>
+        <b>☁️ Cloud AI works on your website</b>
+        <p>The Claude app keeps this page offline, so it cannot reach the big 3D AIs. Open your website in Chrome and make the model there. You add your photo again there.</p>
+        <a class="b pri" href="https://rashidtrader.github.io/Model-wockshop-/" target="_blank" rel="noopener">Open my website ↗</a>
+        <small>rashidtrader.github.io/Model-wockshop-</small>
+      </div>
+      <div class="p3on" id="p3-on">
+        <div class="pps" id="pps1"><i>1</i><span><b>AI makes a clean picture</b><small id="pps1s">cuts your object out and puts it in the middle</small></span><img id="p3-proImg" alt="The clean picture" hidden></div>
+        <div class="pps" id="pps2"><i>2</i><span><b>AI builds the whole 3D model</b><small id="pps2s">with its back side and colours</small></span></div>
+        <p id="p3-proMsg">7 free 3D AIs, like Tripo. If one is busy, the next one starts by itself. It takes about 1 to 3 minutes.</p>
+        <div class="row"><button class="b pri" id="p3-proGo">☁️ Make it with Cloud AI</button><button class="b" id="p3-proSkip" hidden>⏭ Try another AI</button></div>
+        <ul class="p3engs" id="p3-engs" hidden aria-live="polite"></ul>
+        <div class="p3engRow"><label class="lab" for="p3-eng">Which AI</label><select class="in" id="p3-eng"></select></div>
+        <details class="p3hf" id="p3-hfBox"><summary>🔑 Free key: more models every day</summary>
+          <ol><li>Make a free account: <a href="https://huggingface.co/join" target="_blank" rel="noopener">huggingface.co/join</a></li>
+          <li>Open <a href="https://huggingface.co/settings/tokens/new?tokenType=read" target="_blank" rel="noopener">Make a key</a>, type any name, press <b>Create token</b>.</li>
+          <li>Copy the key (it starts with hf_) and paste it here:</li></ol>
+          <div class="p3hfRow"><input class="in" id="p3-hf" type="password" autocomplete="off" spellcheck="false" placeholder="hf_…" aria-label="Hugging Face key"><button class="b" id="p3-hfSave">Save</button></div>
+          <small id="p3-hfMsg">Kept only on this phone. Without a key, each AI makes only a few models a day for you. A free key gives more, shorter waits, and 2 more AIs: TRELLIS.2 and Hunyuan3D 2.1.</small>
+        </details>
+      </div>
     </div>
     <div class="p3busy" id="p3-busy" hidden>Working…</div>
   </div>
@@ -880,8 +910,9 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
   </div>
   <div class="p3tools" data-p3="2" hidden>
     <p class="empty" id="p3-guess" style="padding:0"></p>
-    <p class="p3tip" id="p3-tip">👆 Tap a shape: you see it in 3D above. Drag it to turn it. Then press <b>✓ Use this model</b>. For the most exact model with its back side, try <b>☁️ Pro AI</b>.</p>
-    <div class="seg p3kind" id="p3-kind"><button class="b" data-k="pro">☁️ Pro AI <small>like Tripo</small></button><button class="b" data-k="ai">🧠 AI shape</button><button class="b" data-k="hull">From all photos</button><button class="b" data-k="puffy">Smart shape</button><button class="b" data-k="round">Round (spin)</button><button class="b" data-k="flat">Flat cut-out</button></div>
+    <p class="p3tip" id="p3-tip">👆 Tap a shape: you see it in 3D above. Drag it to turn it. Then press <b>✓ Use this model</b>. For the most exact model with its back side, use <b>☁️ Cloud AI</b>.</p>
+    <div class="seg p3kind" id="p3-kind"><button class="b" data-k="pro">☁️ Cloud AI <small>like Tripo · 7 AIs</small></button><button class="b" data-k="ai">📱 Phone AI <small>works offline</small></button><button class="b" data-k="hull">From all photos</button><button class="b" data-k="puffy" hidden>Simple shape</button><button class="b" data-k="round">Round (spin)</button><button class="b" data-k="flat">Flat cut-out</button></div>
+    <button class="b" id="p3-again" hidden>☁️ Make a new one with another AI</button>
     <div class="g2"><label class="lab" for="p3-hgt">Height</label><input type="range" id="p3-hgt" min="0.2" max="4" step="0.1" value="1.2"><output id="p3-hgtO">1.2 m</output></div>
     <div class="g2" id="p3-aidRow"><label class="lab" for="p3-aid">AI depth</label><input type="range" id="p3-aid" min="0" max="1.6" step="0.05" value="1"><output id="p3-aidO">100%</output></div>
     <div class="g2" id="p3-thkRow"><label class="lab" for="p3-thk">Thickness</label><input type="range" id="p3-thk" min="0.2" max="1.6" step="0.05" value="1"><output id="p3-thkO">100%</output></div>
@@ -1826,9 +1857,9 @@ const VIEWS={front:'Front',side:'Right side',back:'Back',left:'Left side',top:'T
 function p3Step(n){['p3s1','p3s2','p3s3'].forEach((id,i)=>$('#'+id).classList.toggle('on',i===n));$$('[data-p3]').forEach(e=>e.hidden=+e.dataset.p3!==n);P3.step=n;
   $('#p3-shots').hidden=n===0&&!P3.shots.length;p3draw.style.pointerEvents=n===1?'auto':'none';if(P3.shots.length){$('#p3-stage').hidden=n===2;p3Show()}p3AiShow();if(n===2)p3PrevSoon(0);else p3PrevHide()}
 function p3Open(src){p3.hidden=false;if(!P3.shots.length)p3Reset();if(src==='cam')p3Camera();else if(src==='gal')$('#p3-file').click()}
-function p3Reset(){p3StopCam();P3.shots=[];P3.cur=0;P3.hist=[];P3.dview=false;P3.pro=null;$('#p3-pick').hidden=false;p3v.hidden=true;$('#p3-stage').hidden=true;$('#p3-snapRow').hidden=true;p3Shots();p3Step(0)}
+function p3Reset(){p3StopCam();P3.shots=[];P3.cur=0;P3.hist=[];P3.dview=false;P3.pro=null;P3.userKind=false;$('#p3-again').hidden=true;$('#p3-pick').hidden=false;p3v.hidden=true;$('#p3-stage').hidden=true;$('#p3-snapRow').hidden=true;p3Shots();p3Step(0)}
 function p3StopCam(){if(P3.stream){P3.stream.getTracks().forEach(t=>t.stop());P3.stream=null}}
-function p3Close(){p3StopCam();p3.hidden=true;p3PrevHide()}
+function p3Close(){p3StopCam();p3.hidden=true;p3PrevHide();cloudStop()}
 $('#p3-close').onclick=p3Close;
 $('#photo3dCam').onclick=()=>p3Open('cam');$('#photo3dGal').onclick=()=>p3Open('gal');
 $('#p3-cam').onclick=()=>p3Camera();$('#p3-gal').onclick=()=>$('#p3-file').click();
@@ -1987,7 +2018,7 @@ p3draw.addEventListener('pointerdown',e=>{if(P3.step!==1||!P3.shots[P3.cur])retu
   p3down=true;p3draw.setPointerCapture(e.pointerId);p3last=q;P3.ring=q;p3Brush(...q);p3Paint()});
 p3draw.addEventListener('pointermove',e=>{if(!p3down)return;const q=p3xy(e),[a,b]=p3last,n=Math.ceil(Math.hypot(q[0]-a,q[1]-b)/2);for(let s=1;s<=n;s++)p3Brush(a+(q[0]-a)*s/n,b+(q[1]-b)*s/n);p3last=q;P3.ring=q;p3Paint()});
 p3draw.addEventListener('pointerup',e=>{p3down=false;if(e.pointerType!=='mouse'){P3.ring=null;p3Paint()}});p3draw.addEventListener('pointercancel',()=>{p3down=false;P3.ring=null;p3Paint()});
-$('#p3-next').onclick=()=>{for(const s of P3.shots){if(s.mask.reduce((a,b)=>a+b,0)<s.W*s.H*.003){P3.cur=P3.shots.indexOf(s);p3Shots();p3Show();toast('Pick the object in this photo first');return}}p3Step(2);p3Guess()};
+$('#p3-next').onclick=()=>{for(const s of P3.shots){if(s.mask.reduce((a,b)=>a+b,0)<s.W*s.H*.003){P3.cur=P3.shots.indexOf(s);p3Shots();p3Show();toast('Pick the object in this photo first');return}}P3.userKind=false;p3Step(2);p3Guess()};
 $('#p3-back').onclick=()=>p3Step(1);
 /* ---- on-device AI: Depth Anything V2 Small (Apache-2.0) running in the browser with onnxruntime-web (MIT). No key, no server: the files sit next to this page in ai/ ---- */
 const AI={sess:null,ort:null,p:null,fail:'',on:true,busy:false,q:Promise.resolve()};
@@ -2155,31 +2186,148 @@ function maskBox(s){let x0=s.W,x1=-1,y0=s.H,y1=-1;for(let j=0;j<s.H;j++)for(let 
 function shotOf(v){return P3.shots.find(s=>s.view===v)}
 function hullOK(){const f=shotOf('front')||shotOf('back');return !!f&&!!(shotOf('side')||shotOf('left')||shotOf('top'))}
 function aiUsable(){return AI.on&&!AI.fail}
-function p3Kind(k){if(k==='hull'&&!hullOK())k='puffy';if(k==='ai'&&!aiUsable())k='puffy';P3.kind=k;$$('#p3-kind .b').forEach(b=>{b.classList.toggle('on',b.dataset.k===k);if(b.dataset.k==='hull')b.disabled=!hullOK();if(b.dataset.k==='ai')b.disabled=!aiUsable()});$('#p3-thkRow').hidden=k==='round'||k==='hull'||k==='pro';$('#p3-aidRow').hidden=k!=='ai';$('#p3-ai').classList.toggle('pro',k==='pro');if(k==='pro')$('#p3-guess').textContent='Pro AI: step 1 makes a clean picture of your object, step 2 builds the full 3D model from it, with the back side. It runs on a free AI on the internet.';p3PrevSoon(0)}
-$('#p3-kind').onclick=e=>{const b=e.target.closest('[data-k]');if(b&&!b.disabled)p3Kind(b.dataset.k)};
+function p3Kind(k){if(k==='hull'&&!hullOK())k='puffy';if(k==='ai'&&!aiUsable())k='puffy';P3.kind=k;$$('#p3-kind .b').forEach(b=>{b.classList.toggle('on',b.dataset.k===k);if(b.dataset.k==='hull')b.disabled=!hullOK();if(b.dataset.k==='ai')b.disabled=!aiUsable()});$('#p3-thkRow').hidden=k==='round'||k==='hull'||k==='pro';$('#p3-aidRow').hidden=k!=='ai';$('#p3-ai').classList.toggle('pro',k==='pro');{const pb=$('#p3-kind [data-k=puffy]');pb.hidden=aiUsable()&&k!=='puffy'}$('#p3-again').hidden=!(k==='pro'&&P3.pro);if(k==='pro')$('#p3-guess').textContent='Cloud AI, like Tripo: step 1 makes a clean picture of your object, step 2 builds the full 3D model with its back side. 7 free AIs on the internet take turns, so if one is busy the next one starts.';p3PrevSoon(0)}
+$('#p3-kind').onclick=e=>{const b=e.target.closest('[data-k]');if(b&&!b.disabled){P3.userKind=true;p3Kind(b.dataset.k)}};
 function p3Guess(){
+  if(P3.userKind&&P3.kind)return;
   const s=shotOf('front')||P3.shots[P3.cur];let off=1,b=maskBox(s);
   if(b.w>0){const c=[],w=[];for(let j=b.y0;j<=b.y1;j++){let l=-1,r=-1;for(let i=b.x0;i<=b.x1;i++)if(s.mask[j*s.W+i]){if(l<0)l=i;r=i}if(l>=0){c.push((l+r)/2);w.push(r-l+1)}}
     const mw=w.reduce((a,x)=>a+x,0)/w.length,mc=c.reduce((a,x)=>a+x,0)/c.length;off=Math.sqrt(c.reduce((a,x)=>a+(x-mc)**2,0)/c.length)/mw;}
   const tall=b.h>b.w*1.15;
   const round=off<.08&&tall,roundTip=round?' It also looks round, like a bottle or cup: try Round (spin) for a full round body.':'';
+  if(!hullOK()&&NET==='ok'){p3Kind('pro');return}
   if(!hullOK()&&aiUsable()){p3Kind('ai');
-    $('#p3-guess').textContent=s.depth?`AI shape: the AI measured how near every part of your photo is, so from the front the model looks just like your photo. The back cannot be seen in one photo, so the AI makes a smooth guess${shotOf('back')?' and uses your back photo for its colours':''}.${roundTip}`
-      :'AI shape: the AI is still reading your photo. Make 3D will wait for it.';return}
+    $('#p3-guess').textContent=s.depth?`📱 Phone AI: the AI on your phone measured how near every part of your photo is, so from the front the model looks just like your photo. The back cannot be seen in one photo, so the AI makes a smooth guess${shotOf('back')?' and uses your back photo for its colours':''}.${roundTip}`
+      :'📱 Phone AI is still reading your photo. Make 3D will wait for it.';return}
   if(hullOK()){p3Kind('hull');$('#p3-guess').textContent=`You gave ${P3.shots.length} photos from different sides, so I will carve the shape from all of them. Check that each photo has the right side picked above.`}
   else if(off<.08&&tall){p3Kind('round');$('#p3-guess').textContent='It looks round, like a bottle or cup, so I will spin the outline into a round model.'}
-  else{p3Kind('puffy');$('#p3-guess').textContent=P3.shots.length>1?'Smart shape: I will puff the outline up into a soft 3D shape, using your back photo for the back. Add a side or top photo to carve a more exact shape.':'Smart shape: I will puff the outline up into a soft 3D shape. For a more exact shape, add a side photo with the Camera or Gallery button above.'}
+  else{p3Kind('puffy');$('#p3-guess').textContent=P3.shots.length>1?'Simple shape: I will puff the outline up into a soft 3D shape, using your back photo for the back. Add a side or top photo to carve a more exact shape.':'Simple shape: I will puff the outline up into a soft 3D shape. For a more exact shape, add a side photo with the Camera or Gallery button above.'}
 }
 $('#p3-hgt').oninput=e=>$('#p3-hgtO').textContent=(+e.target.value).toFixed(1)+' m';
 for(const id of ['p3-hgt','p3-thk','p3-aid'])$('#'+id).addEventListener('input',()=>p3PrevSoon(260));
-/* ---- Pro AI: TRELLIS (MIT, Microsoft) on a free Hugging Face space. Step 1 cleans the photo, step 2 builds a full textured 3D model.
-   It needs the internet; inside the Claude app the network is closed, so it works from the website link ---- */
-const PRO={space:'trellis-community/TRELLIS',lib:'https://cdn.jsdelivr.net/npm/@gradio/client@1.19.1/dist/browser.js',p:null};
-try{$('#p3-hf').value=localStorage.getItem('mw.hf')||''}catch{}
-$('#p3-hf').addEventListener('change',e=>{try{localStorage.setItem('mw.hf',e.target.value.trim())}catch{}});
-function proShow(on){const el=$('#p3-pro');if(el)el.hidden=!on}
-function proSay(t){$('#p3-proMsg').textContent=t}
-function proStep(n,st){const el=$('#pps'+n);el.classList.remove('run','ok','bad');if(st)el.classList.add(st)}
+/* ---- Cloud AI (replaces Pro AI): free 3D AI apps on Hugging Face, called with a tiny client of their queue protocol.
+   Several apps are tried in turn: when one is busy or today's free time there is used up, the next one runs ---- */
+const CLOUD={site:'https://rashidtrader.github.io/Model-wockshop-/',run:null,ac:null,stop:false,url:''};
+const ENGINES=[
+  {id:'trellis2',name:'TRELLIS.2',by:'Microsoft',host:'microsoft-trellis-2.hf.space',gpu:240,key:true,blurb:'the newest and most exact'},
+  {id:'trellis',name:'TRELLIS',by:'Microsoft',host:'trellis-community-trellis.hf.space',gpu:120,blurb:'exact shape and colours'},
+  {id:'hy21',name:'Hunyuan3D 2.1',by:'Tencent',host:'tencent-hunyuan3d-2-1.hf.space',gpu:180,key:true,blurb:'sharp shape, real materials'},
+  {id:'hy2',name:'Hunyuan3D 2',by:'Tencent',host:'tencent-hunyuan3d-2.hf.space',gpu:90,blurb:'sharp shape and colours'},
+  {id:'hymt',name:'Hunyuan3D Turbo',by:'Tencent',host:'tencent-hunyuan3d-2mini-turbo.hf.space',gpu:60,blurb:'fast, with colours'},
+  {id:'sf3d',name:'Stable Fast 3D',by:'Stability AI',host:'stabilityai-stable-fast-3d.hf.space',gpu:60,blurb:'fastest'},
+  {id:'triposg',name:'TripoSG',by:'VAST, the Tripo team',host:'vast-ai-triposg.hf.space',gpu:90,blurb:'Tripo\'s own open AI, very clean shape'}];
+const FREE_S=120,KEY_S=300;  /* free GPU seconds a day: without a key, and with a free Hugging Face key */
+function gErr(kind,msg,extra){const e=new Error(msg||kind);e.kind=kind;if(extra)Object.assign(e,extra);return e}
+function gKind(t){t=String(t||'');
+  if(/quota|exceeded your|daily usage|requested vs/i.test(t))return 'quota';
+  if(/busy|queue is full|too many|no gpu|gpu.*(unavailable|not available)|timed? ?out|aborted|capacity|overload|try again later|worker error/i.test(t))return 'busy';
+  return 'error'}
+function gHash(){return Math.random().toString(36).slice(2,12)+Date.now().toString(36).slice(-3)}
+function gTok(){const t=(($('#p3-hf')||{}).value||'').trim();return /^hf_\w{20,}$/.test(t)?t:''}
+async function gFetch(u,o={},ms=45000){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
+  if(o.signal)o.signal.addEventListener('abort',()=>ac.abort(),{once:true});
+  try{return await fetch(u,{...o,signal:ac.signal})}catch(e){if(o.signal&&o.signal.aborted)throw gErr('skip','skipped');throw gErr(ac.signal.aborted?'busy':'net',ac.signal.aborted?'The AI took too long to answer':String(e&&e.message||e))}
+  finally{clearTimeout(t)}}
+/* open an app: read its config (which buttons it has and what they need) */
+async function gOpen(host,tok,signal){
+  const root='https://'+host,H=tok?{Authorization:'Bearer '+tok}:{};let cfg=null,st=0;
+  for(const u of [root+'/config',root+'/gradio_api/config']){
+    const r=await gFetch(u,{headers:H,signal},30000);st=r.status;
+    if(r.ok){try{cfg=await r.json()}catch{}if(cfg&&cfg.dependencies)break;cfg=null}
+    if(r.status===429||r.status===503)throw gErr('busy','The AI app is full right now ('+r.status+')')}
+  if(!cfg)throw gErr('down','The AI app is asleep or being fixed ('+st+')');
+  const base=root+(cfg.api_prefix||'');
+  return {host,root,base,cfg,H,signal,sh:gHash(),comp:new Map(cfg.components.map(c=>[c.id,c]))}}
+function gDep(c,name,want){const ds=c.cfg.dependencies.filter(d=>d.api_name===name||(d.api_name&&String(d.api_name).replace(/_\d+$/,'')===name));
+  if(want){const w=ds.find(d=>(d.targets||[]).some(t=>t[1]===want));if(w)return w}return ds[0]||null}
+/* inputs: everything gets the app's own default; then we set what we need, by position or by label */
+function gArgs(c,dep,set){return dep.inputs.map((id,i)=>{const k=c.comp.get(id)||{},p=k.props||{},lab=String(p.label||'').toLowerCase();
+  if(i in set)return set[i];for(const key in set)if(isNaN(key)&&lab===key)return set[key];
+  if(k.type==='state')return null;if(k.type==='gallery')return [];if(k.type==='image'||k.type==='file'||k.type==='model3d')return null;
+  return p.value===undefined?null:p.value})}
+async function gUpload(c,blob,name){const fd=new FormData();fd.append('files',blob,name);
+  const r=await gFetch(c.base+'/upload?upload_id='+gHash(),{method:'POST',body:fd,headers:c.H,signal:c.signal},60000);
+  if(!r.ok)throw gErr(r.status===429||r.status===503?'busy':'error','Upload failed ('+r.status+')');
+  const p=(await r.json())[0];return {path:p,url:c.base+'/file='+p,orig_name:name,size:blob.size,mime_type:blob.type||'image/png',meta:{_type:'gradio.FileData'}}}
+function gFile(x){if(x&&x.__type__==='update')x=x.value;if(Array.isArray(x))x=x[0];if(x&&x.value&&!x.url&&!x.path)x=x.value;return x&&(x.url||x.path)?x:null}
+function gUrl(c,f){f=gFile(f);if(!f)return null;return f.url||c.base+'/file='+f.path}
+/* call one button of the app and follow it through the waiting line */
+async function gCall(c,dep,data,on){
+  if(!dep)throw gErr('error','This AI app changed and has no such step');
+  const body={data,event_data:null,fn_index:dep.id,trigger_id:(dep.targets&&dep.targets[0]&&dep.targets[0][0])??null,session_hash:c.sh};
+  const r=await gFetch(c.base+'/queue/join',{method:'POST',headers:{...c.H,'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal},45000);
+  if(r.status===429||r.status===503)throw gErr('busy','So many people are using this AI right now');
+  if(!r.ok){let t='';try{t=(await r.text()).slice(0,300)}catch{}throw gErr(gKind(t),'The AI app said '+r.status+' '+t)}
+  const {event_id}=await r.json();
+  const s=await gFetch(c.base+'/queue/data?session_hash='+c.sh,{headers:{...c.H,Accept:'text/event-stream'},signal:c.signal},45000);
+  if(!s.ok||!s.body)throw gErr('busy','The AI app did not open its line ('+s.status+')');
+  const rd=s.body.getReader(),dec=new TextDecoder();let buf='',t0=0;
+  const stop=()=>{try{rd.cancel().catch(()=>{})}catch{}};
+  try{for(;;){
+    let to;const nx=await Promise.race([rd.read(),new Promise((_,rej)=>{to=setTimeout(()=>rej(gErr('busy','The AI stopped answering')),90000)})]).finally(()=>clearTimeout(to));
+    if(nx.done)break;buf+=dec.decode(nx.value,{stream:true}).replace(/\r/g,'');let i;
+    while((i=buf.indexOf('\n\n'))>=0){const chunk=buf.slice(0,i);buf=buf.slice(i+2);
+      const line=chunk.split('\n').filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trim()).join('');if(!line)continue;
+      let m;try{m=JSON.parse(line)}catch{continue}
+      if(m.event_id&&m.event_id!==event_id)continue;
+      if(m.msg==='estimation')on&&on({kind:'queue',rank:m.rank,size:m.queue_size,eta:m.rank_eta});
+      else if(m.msg==='process_starts'){t0=performance.now();on&&on({kind:'start',eta:m.eta})}
+      else if(m.msg==='progress'){const p=(m.progress_data||[])[0];on&&on({kind:'progress',desc:p&&p.desc,i:p&&p.index,n:p&&p.length})}
+      else if(m.msg==='log'&&m.level==='warning'&&gKind(m.log)!=='error')on&&on({kind:'log',text:m.log});
+      else if(m.msg==='process_completed'){const o=m.output||{},err=o.error||(!m.success&&(o.title||'The AI could not make it'));
+        const secs=t0?(performance.now()-t0)/1000:0;
+        if(!err){on&&on({kind:'done',secs});return o.data}
+        const text=String(err)+(o.title&&o.title!==err?' ('+o.title+')':'');throw gErr(gKind(text+' '+(o.title||'')),text,{secs})}
+      else if(m.msg==='unexpected_error')throw gErr(gKind(m.message),String(m.message||'error'));
+      else if(m.msg==='close_stream')throw gErr('busy','The AI closed the line')}}}
+  catch(e){/* you pressed Try another AI: give the place in line back */
+    if(c.signal&&c.signal.aborted)fetch(c.base+'/cancel',{method:'POST',headers:{...c.H,'Content-Type':'application/json'},body:JSON.stringify({session_hash:c.sh,fn_index:dep.id,event_id})}).catch(()=>{});
+    throw e}
+  finally{stop()}
+  throw gErr('busy','The AI stopped answering')}
+/* every app needs its own few steps; each returns the cleaned picture (if the app makes one) and the model file */
+const ENGINE_RUN={
+  async trellis(c,img,say){
+    await gCall(c,gDep(c,'start_session'),[]).catch(()=>{});
+    const pre=await gCall(c,gDep(c,'preprocess_image'),[img],say),clean=gFile(pre[0]);if(!clean)throw gErr('error','No clean picture came back');
+    say({kind:'clean',url:gUrl(c,clean)});
+    const d=gDep(c,'generate_and_extract_glb'),o=await gCall(c,d,gArgs(c,d,{0:clean,'seed':0,'texture size':1024}),say);
+    return {glb:gUrl(c,o[2])||gUrl(c,o[3])}},
+  async trellis2(c,img,say){
+    await gCall(c,gDep(c,'start_session'),[]).catch(()=>{});
+    const pre=await gCall(c,gDep(c,'preprocess_image','upload'),[img],say),clean=gFile(pre[0]);if(!clean)throw gErr('error','No clean picture came back');
+    say({kind:'clean',url:gUrl(c,clean)});
+    const d=gDep(c,'generate_glb');
+    const o=await gCall(c,d,gArgs(c,d,{0:clean,'seed':0,'resolution':'1024','decimation target':150000,'texture size':1024}),say);
+    return {glb:gUrl(c,o[0])}},
+  async hy(c,img,say){
+    const d=gDep(c,'generation_all'),o=await gCall(c,d,gArgs(c,d,{1:img,'text prompt':'','randomize seed':false,'seed':1234,'remove background':false}),say);
+    return {glb:gUrl(c,o[1])||gUrl(c,o[0]),plain:!gFile(o[1])}},
+  async sf3d(c,img,say){
+    const a=gDep(c,'requires_bg_remove'),r1=await gCall(c,a,gArgs(c,a,{0:img}),say);
+    const prev=gFile(r1&&r1[3]);if(prev)say({kind:'clean',url:gUrl(c,prev)});
+    const d=gDep(c,'run_button'),o=await gCall(c,d,gArgs(c,d,{0:'Run',1:img,'texture size':1024}),say);
+    return {glb:gUrl(c,o[4])}},
+  async triposg(c,img,say){
+    await gCall(c,gDep(c,'start_session'),[]).catch(()=>{});
+    const seg=gFile((await gCall(c,gDep(c,'run_segmentation'),[img],say))[0]);if(!seg)throw gErr('error','No clean picture came back');
+    say({kind:'clean',url:gUrl(c,seg)});
+    const d=gDep(c,'image_to_3d'),o=await gCall(c,d,gArgs(c,d,{0:seg,'seed':0}),say),mesh=gFile(o[0]);if(!mesh)throw gErr('error','No model came back');
+    try{const t=gDep(c,'run_texture'),tx=await gCall(c,t,gArgs(c,t,{0:img,1:mesh,2:0}),say);const u=gUrl(c,tx[0]);if(u)return {glb:u}}
+    catch(e){if(e.kind==='skip')throw e;console.warn('TripoSG colours',e)}
+    return {glb:gUrl(c,mesh),plain:true}}};
+ENGINE_RUN.hy21=ENGINE_RUN.hy2=ENGINE_RUN.hymt=ENGINE_RUN.hy;
+/* free time left today on this phone (a guess we keep, corrected by what the apps tell us) */
+function gUse(){let u={};try{u=JSON.parse(localStorage.getItem('mw.gpu')||'{}')}catch{}if(!u.t||Date.now()-u.t>864e5)u={t:Date.now(),used:0,key:0};return u}
+function gUseSave(u){try{localStorage.setItem('mw.gpu',JSON.stringify(u))}catch{}}
+function gLeft(){const u=gUse(),k=!!gTok();return Math.max(0,(k?KEY_S:FREE_S)-(k?u.key:u.used))}
+function gSpend(s,left){const u=gUse(),k=!!gTok();if(left!=null){const cap=k?KEY_S:FREE_S;if(k)u.key=cap-left;else u.used=cap-left}else{if(k)u.key+=s;else u.used+=s}gUseSave(u)}
+function qMarks(){try{return JSON.parse(localStorage.getItem('mw.q')||'{}')}catch{return {}}}
+function qMark(id){const m=qMarks();m[(gTok()?'k:':'a:')+id]=Date.now();try{localStorage.setItem('mw.q',JSON.stringify(m))}catch{}}
+function qHit(id){const t=qMarks()[(gTok()?'k:':'a:')+id];return !!t&&Date.now()-t<20*36e5}
+function gOrder(pick){if(pick&&pick!=='auto'){const e=ENGINES.find(x=>x.id===pick);return e?[e]:[]}
+  const k=!!gTok(),left=gLeft(),rank=e=>(qHit(e.id)?2:0)+(e.gpu>left?1:0);
+  return ENGINES.filter(e=>(k||!e.key)).sort((a,b)=>rank(a)-rank(b))}
 /* send only what you picked: the photo with everything else made see-through */
 function shotCut(s){const b=maskBox(s),k=s.big.width/s.W,pad=Math.round(Math.max(b.w,b.h)*.08),x0=Math.max(0,b.x0-pad),y0=Math.max(0,b.y0-pad),x1=Math.min(s.W-1,b.x1+pad),y1=Math.min(s.H-1,b.y1+pad);
   const mw=x1-x0+1,mh=y1-y0+1,mc=document.createElement('canvas');mc.width=mw;mc.height=mh;const mg=mc.getContext('2d'),mi=mg.createImageData(mw,mh);
@@ -2188,44 +2336,100 @@ function shotCut(s){const b=maskBox(s),k=s.big.width/s.W,pad=Math.round(Math.max
   const a=document.createElement('canvas');a.width=cw;a.height=ch;const ag=a.getContext('2d');ag.imageSmoothingQuality='high';ag.drawImage(mc,0,0,cw,ch);
   const id=g.getImageData(0,0,cw,ch),ad=ag.getImageData(0,0,cw,ch).data;for(let q=0;q<id.data.length;q+=4)id.data[q+3]=ad[q];g.putImageData(id,0,0);
   return new Promise(r=>c.toBlob(r,'image/png'))}
-async function proJob(app,ep,data,label){
-  const job=app.submit(ep,data),it=job[Symbol.asyncIterator]();
-  /* read messages by hand: leaving a for-await early can hang this library */
-  for(;;){const nx=await it.next();if(nx.done)break;const m=nx.value;
-    if(m.type==='status'){if(m.stage==='error'||m.success===false||m.message&&/error|exceed|quota/i.test((m.title||'')+' '+m.message)){try{job.cancel&&job.cancel().catch(()=>{})}catch{}throw new Error(m.message||m.title||'error')}
-      if(m.stage==='pending'&&m.position>0)proSay(`${label}: waiting in line (${m.position} before you)…`);
-      else if(m.stage==='pending'||m.stage==='generating')proSay(`${label}: the AI is working…${m.eta?` about ${Math.max(5,Math.round(m.eta))} seconds`:''}`)}
-    else if(m.type==='data')return m.data}
-  throw new Error('The AI did not answer')}
-function proWhy(e){const m=String(e&&e.message||e||'');
-  if(/quota/i.test(m))return 'The free AI time for today is used up. Try again later, or add a free Hugging Face key below to get more tries.';
-  if(m==='NET'||/fetch|network|Failed|refused|WebSocket|Could not resolve|CSP|Load failed/i.test(m))
-    return /claude/.test(location.hostname)||location.protocol==='file:'?'Pro AI needs the internet, and the Claude app keeps pages offline. Open your website link (github.io) in Chrome to use Pro AI. The other shapes work here.':'Could not reach the online AI. Check your internet and try again.';
-  if(/sleep|paused|build|runtime|space/i.test(m))return 'The online AI is waking up. Try again in a minute.';
-  return 'The online AI said: '+m.slice(0,180)}
-$('#p3-proGo').onclick=()=>{proRun().catch(()=>{})};
-function proRun(){
-  if(PRO.p)return PRO.p;const s0=shotOf('front')||P3.shots[P3.cur];if(!s0)return Promise.reject(new Error('no photo'));
-  proShow(true);$('#p3-proGo').disabled=true;$('#p3-proImg').hidden=true;proStep(1,'run');proStep(2,null);
-  PRO.p=(async()=>{let at=1;try{
-    proSay('Step 1 of 2: connecting to the online AI…');
-    let lib;try{lib=await import(PRO.lib)}catch{throw new Error('NET')}
-    const tok=($('#p3-hf').value||'').trim(),opt={events:['data','status']};if(/^hf_/.test(tok))opt.hf_token=tok;
-    const app=await lib.Client.connect(PRO.space,opt);
-    try{await app.predict('/start_session',[])}catch{}
-    const pre=await proJob(app,'/preprocess_image',{image:lib.handle_file(new File([await shotCut(s0)],'photo.png',{type:'image/png'}))},'Step 1 of 2');
-    const fd=pre[0];if(fd&&fd.url){$('#p3-proImg').src=fd.url;$('#p3-proImg').hidden=false}
-    proStep(1,'ok');at=2;proStep(2,'run');
-    const r=await proJob(app,'/generate_and_extract_glb',{image:fd,multiimages:[],seed:0,ss_guidance_strength:7.5,ss_sampling_steps:12,slat_guidance_strength:3,slat_sampling_steps:12,multiimage_algo:'stochastic',mesh_simplify:.95,texture_size:1024},'Step 2 of 2');
-    const f=[r[2],r[1]].find(x=>x&&(x.url||x.value&&x.value.url));if(!f)throw new Error('The AI sent no model');
-    proSay('Step 2 of 2: downloading your model…');
-    const buf=await (await fetch(f.url||f.value.url)).arrayBuffer();
-    const gl=await new Promise((res,rej)=>new GLTFLoader().parse(buf,'',res,rej));
-    P3.pro={shot:s0,obj:gl.scene};proStep(2,'ok');toast('☁️ Pro AI model is ready. Drag it to turn it.');
-    p3PrevSoon(0);return P3.pro
-  }catch(e){console.warn('Pro AI',e);proStep(at,'bad');proSay(proWhy(e));throw e}
-  finally{PRO.p=null;$('#p3-proGo').disabled=false}})();
-  return PRO.p}
+/* ---- the Cloud AI panel ---- */
+let NET=null;
+async function gNet(){if(NET==='ok'||NET==='csp')return NET;let csp=false;
+  const f=e=>{if(/huggingface|hf\.space/.test(e.blockedURI||''))csp=true};document.addEventListener('securitypolicyviolation',f);
+  try{await gFetch('https://huggingface.co/api/spaces/trellis-community/TRELLIS',{},12000);NET='ok'}
+  catch(e){await new Promise(r=>setTimeout(r,80));NET=csp||/claudeusercontent|claude\.ai|anthropic/i.test(location.hostname)?'csp':'net'}
+  finally{document.removeEventListener('securitypolicyviolation',f)}
+  return NET}
+try{$('#p3-hf').value=localStorage.getItem('mw.hf')||''}catch{}
+function hfSave(){const v=$('#p3-hf').value.trim();try{localStorage.setItem('mw.hf',v)}catch{}
+  $('#p3-hfMsg').textContent=!v?'Key removed from this phone.':gTok()?'✓ Key saved on this phone. You get more models every day now, and 2 more AIs.':'That does not look like a key. A key starts with hf_ and is about 37 letters long.';engFill()}
+$('#p3-hf').addEventListener('change',hfSave);$('#p3-hfSave').onclick=hfSave;
+function engFill(){const sel=$('#p3-eng'),v=sel.value||'auto',k=!!gTok();sel.textContent='';
+  const add=(val,txt,dis)=>{const o=document.createElement('option');o.value=val;o.textContent=txt;o.disabled=!!dis;sel.appendChild(o)};
+  add('auto','Auto: best AI that is free now');
+  for(const e of ENGINES)add(e.id,`${e.name} · ${e.by}${e.key&&!k?' (needs the free key)':''}`,e.key&&!k);
+  sel.value=[...sel.options].some(o=>o.value===v&&!o.disabled)?v:'auto'}
+engFill();
+function proShow(on){const el=$('#p3-pro');if(el)el.hidden=!on;if(on)cloudCheck()}
+function proSay(t){$('#p3-proMsg').textContent=t}
+function proStep(n,st,sub){const el=$('#pps'+n);el.classList.remove('run','ok','bad');if(st)el.classList.add(st);if(sub!=null)$('#pps'+n+'s').textContent=sub}
+function engSt(e,cls,t){let li=$(`#p3-engs [data-e="${e.id}"]`);
+  if(!li){li=document.createElement('li');li.dataset.e=e.id;const b=document.createElement('b'),sp=document.createElement('span'),em=document.createElement('em');b.textContent=e.name;sp.textContent=e.by;li.append(b,sp,em);$('#p3-engs').appendChild(li)}
+  $('#p3-engs').hidden=false;li.className=cls||'';li.querySelector('em').textContent=t}
+async function cloudCheck(){const st=await gNet();$('#p3-off').hidden=st!=='csp';$('#p3-on').hidden=st==='csp';
+  if(st==='csp'&&P3.kind==='pro'&&P3.step===2)$('#p3-guess').textContent='Cloud AI cannot run inside the Claude app. Open your website with the button above, or tap 📱 Phone AI to make the model here.';
+  return st}
+function fmtS(s){s=Math.max(5,Math.round(s));return s<90?s+' seconds':Math.round(s/60)+' minutes'}
+/* a model that comes back without colours gets the colours of your photo, seen from the front */
+function photoPaint(obj,s){const b=maskBox(s);if(b.w<=0)return;const k=s.big.width/s.W,x0=Math.round(b.x0*k),y0=Math.round(b.y0*k),w=Math.max(1,Math.round(b.w*k)),hh=Math.max(1,Math.round(b.h*k));
+  const px=s.big.getContext('2d').getImageData(x0,y0,w,hh).data;obj.updateMatrixWorld(true);const bx=new THREE.Box3().setFromObject(obj),sz=bx.getSize(new THREE.Vector3()),v=new THREE.Vector3();
+  const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.6});
+  obj.traverse(o=>{if(!o.isMesh)return;const g=o.geometry,p=g.attributes.position,col=new Float32Array(p.count*3),cc=new THREE.Color();
+    for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);const u=Math.min(w-1,Math.max(0,Math.round((v.x-bx.min.x)/(sz.x||1)*(w-1)))),t=Math.min(hh-1,Math.max(0,Math.round((bx.max.y-v.y)/(sz.y||1)*(hh-1)))),q=(t*w+u)*4;
+      cc.setRGB(px[q]/255,px[q+1]/255,px[q+2]/255,THREE.SRGBColorSpace);col[i*3]=cc.r;col[i*3+1]=cc.g;col[i*3+2]=cc.b}
+    g.setAttribute('color',new THREE.BufferAttribute(col,3));o.material=mat})}
+function cloudRun(){
+  if(CLOUD.run)return CLOUD.run;const s0=shotOf('front')||P3.shots[P3.cur];if(!s0)return Promise.reject(gErr('error','no photo'));
+  proShow(true);
+  CLOUD.run=(async()=>{const go=$('#p3-proGo'),skip=$('#p3-proSkip');go.disabled=true;$('#p3-engs').textContent='';$('#p3-engs').hidden=true;
+    try{
+      proSay('Checking the internet…');
+      const st=await cloudCheck();if(st==='csp')throw gErr('csp','Cloud AI cannot run inside the Claude app');if(st==='net')throw gErr('net','No internet');
+      const blob=await shotCut(s0),img=new File([blob],'photo.png',{type:'image/png'}),im=$('#p3-proImg');
+      if(CLOUD.url)URL.revokeObjectURL(CLOUD.url);CLOUD.url=URL.createObjectURL(blob);im.src=CLOUD.url;im.hidden=false;
+      proStep(1,'run','your object, cut out on your phone');proStep(2,null,'with its back side and colours');
+      const order=gOrder($('#p3-eng').value);let last=null;
+      for(let n=0;n<order.length;n++){const e=order[n],ac=CLOUD.ac=new AbortController();let spent=0;
+        if(CLOUD.stop)throw gErr('stop','stopped');skip.hidden=false;
+        engSt(e,'run','connecting…');proSay(`${e.name} by ${e.by} is starting${n?'':': '+e.blurb}…`);
+        try{
+          const c=await gOpen(e.host,gTok(),ac.signal);engSt(e,'run','sending your photo…');
+          const fd=await gUpload(c,img,'photo.png');
+          const r=await ENGINE_RUN[e.id](c,fd,ev=>{
+            if(ev.kind==='queue'){const t=ev.rank>0?`waiting in line: ${ev.rank} before you`:'you are next';engSt(e,'run',t);proSay(`${e.name}: ${t}${ev.eta>3?`, about ${fmtS(ev.eta)}`:''}…`)}
+            else if(ev.kind==='start'){engSt(e,'run','working…');proSay(`${e.name} is working on your model${ev.eta>3?`, about ${fmtS(ev.eta)}`:''}…`)}
+            else if(ev.kind==='progress'&&ev.n>0)engSt(e,'run',`working… ${Math.min(99,Math.round(100*ev.i/ev.n))}%`);
+            else if(ev.kind==='clean'&&ev.url){im.src=ev.url;proStep(1,'ok','made by the AI: your object on a clean background');proStep(2,'run')}
+            else if(ev.kind==='done')spent+=ev.secs||0});
+          if(!r||!r.glb)throw gErr('error','The AI sent no model');
+          proStep(1,'ok');proStep(2,'run');engSt(e,'run','downloading the model…');proSay(`${e.name}: downloading your model…`);
+          const res=await gFetch(r.glb,{headers:c.H,signal:ac.signal},180000);if(!res.ok)throw gErr('error','Download failed ('+res.status+')');
+          const buf=await res.arrayBuffer(),gl=await new Promise((ok,no)=>new GLTFLoader().parse(buf,'',ok,no));
+          if(r.plain)photoPaint(gl.scene,s0);
+          gSpend(spent);
+          P3.pro={shot:s0,obj:gl.scene,eng:e};engSt(e,'ok','✓ made your model');proStep(2,'ok',`made by ${e.name} (${e.by})${r.plain?', colours from your photo':''}`);
+          proSay(`Done by ${e.name}. Drag the model to turn it, then press ✓ Use this model.`);
+          toast(`☁️ ${e.name} made your model`);$('#p3-again').hidden=P3.kind!=='pro';p3PrevSoon(0);return P3.pro
+        }catch(err){
+          if(spent)gSpend(spent);
+          if(CLOUD.stop)throw gErr('stop','stopped');
+          if(ac.signal.aborted||err.kind==='skip'){engSt(e,'','skipped');continue}
+          const k=err.kind||'error';last=err;console.warn('Cloud AI',e.id,err);
+          if(k==='quota'){const m=String(err.message).match(/(\d+(?:\.\d+)?)\s*s(?:econds)?\s+left/i);if(m)gSpend(0,+m[1]);qMark(e.id);engSt(e,'bad','no free tries left today')}
+          else engSt(e,'bad',k==='busy'?'busy right now':k==='down'?'asleep or being fixed':k==='net'?'could not reach it':'did not work');
+          if(n<order.length-1)proSay(`${e.name} ${k==='quota'?'has no free tries left for you today':k==='busy'?'is busy right now':'did not work'}. Trying ${order[n+1].name}…`)}}
+      throw gErr(last&&last.kind==='stop'?'stop':'all','No AI could make it: '+(last&&last.message||''))
+    }catch(err){const k=err.kind;proStep($('#pps1').classList.contains('ok')?2:1,k==='stop'?null:'bad');
+      if(k==='stop')proSay('Stopped.');
+      else if(k==='csp')proSay('Cloud AI cannot run inside the Claude app. Open your website.');
+      else if(k==='net')proSay('No internet. Check your connection and try again.');
+      else{proSay((gTok()?'All the free AIs are busy or used up right now. Try again in a few minutes, or tomorrow.':'All the free AIs are busy, or your free tries for today are used up. Add the free key below (it takes 2 minutes) for more tries, or try again later.')+' 📱 Phone AI works any time.');
+        if(!gTok())$('#p3-hfBox').open=true}
+      throw err}
+    finally{CLOUD.run=null;CLOUD.ac=null;CLOUD.stop=false;go.disabled=false;skip.hidden=true}})();
+  return CLOUD.run}
+$('#p3-proGo').onclick=()=>{cloudRun().catch(()=>{})};
+$('#p3-proSkip').onclick=()=>{if(CLOUD.ac)CLOUD.ac.abort()};
+$('#p3-again').onclick=()=>{const was=P3.pro&&P3.pro.eng;P3.pro=null;$('#p3-again').hidden=true;
+  if(was){const sel=$('#p3-eng'),ids=[...sel.options].filter(o=>!o.disabled&&o.value!=='auto').map(o=>o.value),i=ids.indexOf(was.id);sel.value=ids[(i+1)%ids.length]||'auto'}
+  proStep(1,null);proStep(2,null);$('#p3-engs').textContent='';$('#p3-engs').hidden=true;proSay('Pick an AI below (the next one is chosen for you), then press Make it with Cloud AI.');p3PrevSoon(0)};
+function cloudStop(){if(CLOUD.run){CLOUD.stop=true;if(CLOUD.ac)CLOUD.ac.abort()}}
+/* find out early whether the big AIs can be reached; then Cloud AI is the first choice */
+gNet().then(st=>{if(st==='ok'&&P3.step===2&&!p3.hidden&&!P3.userKind)p3Guess()}).catch(()=>{});
 /* ---- live 3D preview inside Photo to 3D: every shape you tap shows here at once ---- */
 let P3V=null,p3PrevT=0;
 function p3PrevInit(){
@@ -2380,7 +2584,7 @@ function texOf(cv){const im=new Image(),t=new THREE.Texture(im);t.colorSpace=THR
 function p3Build(){
   const HM=+$('#p3-hgt').value,thk=+$('#p3-thk').value,s=shotOf('front')||P3.shots[P3.cur],b=maskBox(s);let geo,mat;
   if(P3.kind==='pro'){if(!P3.pro||P3.pro.shot!==s)return null;const o=P3.pro.obj.clone(true),bx=new THREE.Box3().setFromObject(o),sz=bx.getSize(new THREE.Vector3()),c=bx.getCenter(new THREE.Vector3()),k=HM/(sz.y||1);
-    o.scale.multiplyScalar(k);o.position.set(-c.x*k,-bx.min.y*k,-c.z*k);const g=new THREE.Group();g.add(o);g.traverse(x=>{if(x.isMesh)x.castShadow=x.receiveShadow=true});g.name='Pro AI mesh';return g}
+    o.scale.multiplyScalar(k);o.position.set(-c.x*k,-bx.min.y*k,-c.z*k);const g=new THREE.Group();g.add(o);g.traverse(x=>{if(x.isMesh)x.castShadow=x.receiveShadow=true});g.name='Cloud AI mesh';return g}
   if(P3.kind==='hull'){geo=hullGeo(HM);if(!geo)return null;mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55})}
   else if(P3.kind==='round'){
     const rows=[];for(let j=b.y0;j<=b.y1;j++){let l=-1,r=-1;for(let i=b.x0;i<=b.x1;i++)if(s.mask[j*s.W+i]){if(l<0)l=i;r=i}if(l>=0)rows.push([j,l,r])}
@@ -2413,13 +2617,13 @@ function p3Build(){
 }
 $('#p3-make').onclick=async()=>{
   const s0=shotOf('front')||P3.shots[P3.cur];if(!s0)return;
-  if(P3.kind==='pro'&&!(P3.pro&&P3.pro.shot===s0)){try{await proRun()}catch{return}}
+  if(P3.kind==='pro'&&!(P3.pro&&P3.pro.shot===s0)){try{await cloudRun()}catch{return}}
   if(P3.kind==='ai'&&!s0.depth){$('#p3-busy').hidden=false;$('#p3-busy').textContent='The AI is still reading your photo…';aiQueue(s0);try{await s0.aiP}catch{}
-    $('#p3-busy').textContent='Working…';if(!s0.depth){p3Kind('puffy');toast('The AI could not run here, so I used Smart shape')}}
+    $('#p3-busy').textContent='Working…';if(!s0.depth){p3Kind('puffy');toast('The phone AI could not run here, so I used a simple shape')}}
   $('#p3-busy').hidden=false;const nShots=P3.shots.length,usedAI=P3.kind==='ai',usedPro=P3.kind==='pro';
   setTimeout(()=>{let mesh=null;try{mesh=p3Build()}catch(e){console.error(e)}$('#p3-busy').hidden=true;
     if(!mesh){toast('I could not make a shape from that. Try picking the object again.');return}
-    const g=new THREE.Group();g.add(mesh);g.name=uniqueName(usedPro?'Pro AI model':usedAI?'AI model':'Photo model');root.add(g);freeSpot(g);
+    const g=new THREE.Group();g.add(mesh);g.name=uniqueName(usedPro?((P3.pro&&P3.pro.eng&&P3.pro.eng.name)||'Cloud AI')+' model':usedAI?'AI model':'Photo model');root.add(g);freeSpot(g);
     p3Close();p3Reset();select(g);commit();showTab('edit');toast(`${g.name} made from your photo${nShots>1?'s':''}. Shape it more with Sculpt or Shape.`)},30);
 };
 
