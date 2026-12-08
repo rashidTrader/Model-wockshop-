@@ -39,7 +39,11 @@ button,input,select{font:inherit;color:inherit}
 .view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hud{position:absolute;left:12px;top:10px;font-size:12px;color:var(--mute);pointer-events:none}
 .play{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 12px 6px 6px}
-.play .b{width:40px;padding:0;font-size:16px}
+.play .b{width:40px;padding:0;font-size:16px;flex:none}
+body:not(.animtab) .play{display:none}
+.play .kf{color:#d97706;font-size:18px}.play .kf.on{background:#f59e0b;border-color:#f59e0b;color:#fff}
+.play .tm{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:520px){.play{gap:6px;padding-right:8px}.play .tm{font-size:12px}}
 .track{position:relative;flex:1;height:36px;display:flex;align-items:center}
 .track input{width:100%;margin:0;accent-color:var(--acc)}
 .ticks{position:absolute;left:8px;right:8px;top:2px;height:8px;pointer-events:none}
@@ -217,7 +221,13 @@ h3:first-child{margin-top:2px}
 .toolbtn .tic{width:20px;height:20px}
 .toolpop{position:fixed;z-index:40;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.22);padding:10px 12px 12px;width:min(372px,calc(100vw - 24px))}
 .tp-h{font:600 12px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:4px 2px 8px}
-.tp-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.tp-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tsec{border-radius:14px;padding:8px 8px 9px;margin-bottom:8px;background:color-mix(in srgb,var(--sc) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--sc) 28%,var(--line))}
+.tsec .tp-h{margin:0 2px 7px;color:color-mix(in srgb,var(--sc) 70%,var(--ink));display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.tsec .tp-h small{font:400 12px Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--mute)}
+.tsec.ts-a{--sc:#2563eb}.tsec.ts-b{--sc:#9333ea}.tsec.ts-c{--sc:#059669}.tsec.ts-d{--sc:#d97706}
+.tsec .tt.on{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 16%,var(--bg))}.tsec .tt.on .tic{color:var(--sc)}
+.toolpop{max-height:calc(100dvh - 90px);overflow-y:auto}
 .tt{display:grid;justify-items:center;gap:5px;padding:10px 4px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 12.5px Inter,system-ui,sans-serif;cursor:pointer}
 .tt:hover{border-color:var(--acc)}
 .tt.on{background:color-mix(in srgb,var(--acc) 14%,var(--bg));border-color:var(--acc);color:var(--ink)}
@@ -261,6 +271,7 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
 .p3{position:fixed;inset:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));z-index:35;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);padding:14px 16px;display:flex;flex-direction:column;gap:10px;max-width:760px;margin:0 auto}
 .p3 .sp{flex:1}
 .p3box{border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 7%,var(--bg));border-radius:14px;padding:10px 12px 12px;margin-bottom:8px;display:grid;gap:2px}
+.txrow{display:flex;gap:8px;margin-top:8px;align-items:center}.txrow .in{flex:1;min-width:0;margin:0;font-size:16px}.txrow .col{flex:none;width:44px;height:40px}.txrow .b{flex:none;height:40px}
 .p3box b{font:700 16px 'Space Grotesk',system-ui,sans-serif}.p3box>span{font-size:13px;color:var(--mute)}
 .p3two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.p3two .b{height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
 .p3big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 12px}
@@ -680,22 +691,27 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
 <nav class="toolrow" aria-label="Tools">
   <button class="b toolbtn" id="toolBtn" aria-haspopup="true" aria-expanded="false" title="Tools"><span id="toolIc"><svg class="tic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3"/></svg></span><span id="toolNm">Move</span><span class="car">▾</span></button>
   <div class="toolpop" id="toolPop" hidden>
-   <div class="tp-h">Tools</div>
-   <div class="tp-g" id="modes">
+   <div id="modes">
+   <div class="tsec ts-a"><div class="tp-h">Move &amp; size<small>pick it up, turn it, make it bigger</small></div><div class="tp-g">
     <button class="tt on" data-mode="translate" title="Move (W)"><svg class="tic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3"/></svg><span>Move</span></button>
     <button class="tt" data-mode="rotate" title="Rotate (E)"><svg class="tic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><span>Rotate</span></button>
     <button class="tt" data-mode="scale" title="Scale (R)"><svg class="tic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="12" height="12" rx="1.5"/><path d="M13 3h8v8M21 3l-8 8"/></svg><span>Scale</span></button>
+   </div></div>
+   <div class="tsec ts-b"><div class="tp-h">Change the shape<small>pull points, sculpt, cut</small></div><div class="tp-g">
     <button class="tt" data-mode="shape" title="Drag points to change the shape (T)"><svg class="tic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 8v8l-9 5-9-5V8z"/><circle cx="21" cy="8" r="2.2" fill="currentColor"/><circle cx="12" cy="3" r="2.2" fill="currentColor"/></svg><span>Shape</span></button>
     <button class="tt" data-mode="sculpt" title="Sculpt: pull, push, smooth (K)"><svg class="tic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c3-1 4-4 7-4s4 3 9 4"/><path d="M14 4l6 6-6 4-4-4z"/></svg><span>Sculpt</span></button>
     <button class="tt" data-mode="cut" title="Scissors: drag across a model to cut it (C)"><svg class="tic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></svg><span>Cut</span></button>
+   </div></div>
+   <div class="tsec ts-c"><div class="tp-h">Draw &amp; paint<small>new shapes from points, colour</small></div><div class="tp-g">
     <button class="tt" data-mode="point" title="Point tool: every tap adds a point (P)"><svg class="tic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18" r="2.4" fill="currentColor"/><circle cx="12" cy="5" r="2.4" fill="currentColor"/><circle cx="19" cy="16" r="2.4" fill="currentColor"/><path d="M5 18 12 5l7 11z" stroke-dasharray="2 2.5"/></svg><span>Point</span></button>
     <button class="tt" data-mode="paint" title="Paint brush (B)"><svg class="tic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-3 0-5 2-5 5 0 2-1 3-2 4 4 0 8-1 9-4"/></svg><span>Paint</span></button>
+   </div></div>
    </div>
-   <div class="tp-h">Put on the selected model</div>
+   <div class="tsec ts-d"><div class="tp-h">Put on the selected model<small>a photo skin or a sound</small></div>
    <div class="tp-g">
     <button class="tt" data-act="skin" title="Put your photo on the model"><svg class="tic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 6-5 4 3 3-2 5 4"/></svg><span>Photo skin</span></button>
     <button class="tt" data-act="sound" title="Give the model a sound"><svg class="tic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound</span></button>
-   </div>
+   </div></div>
   </div>
   <div class="grp"><button class="b" id="snap" title="Snap to grid">Snap</button><button class="b" id="joyBtn" title="Show the joystick to move around">Joystick</button></div>
 </nav>
@@ -770,6 +786,8 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
     <div class="play">
       <button class="b pri" id="playBtn" title="Play / pause (Space)">▶</button>
       <div class="track"><div class="ticks" id="ticks"></div><input type="range" id="scrub" min="0" max="4" step="0.01" value="0" aria-label="Timeline"></div>
+      <button class="b kf" id="kfBtn" title="Key: remember where the model is at this time">◆</button>
+      <button class="b" id="kfNext" title="Go 1 second ahead">⏭</button>
       <span class="tm" id="tm">0.00 / 4.00 s</span>
     </div>
   </section>
@@ -785,6 +803,8 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
     <div class="body">
       <div data-pane="add">
         <div class="p3box"><b>Photo to 3D</b><span>Turn a photo into a model</span><div class="p3two"><button class="b pri" id="photo3dCam"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg> Camera</button><button class="b pri" id="photo3dGal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 6-5 4 3 3-2 5 4"/></svg> Gallery</button></div></div>
+        <form class="p3box txbox" id="tx-form"><b>3D Text</b><span>Type in any language: हिंदी, English, اردو, বাংলা, 日本語…</span>
+          <div class="txrow"><input class="in" id="tx-in" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="नमस्ते / Hello" aria-label="Text to make in 3D"><input type="color" class="col" id="tx-col" value="#ff6a1a" aria-label="Text colour"><button class="b pri" id="tx-make" type="submit">Make</button></div></form>
         <h3>Shapes</h3><div class="tiles" id="shapes"></div>
         <h3>Items</h3><div class="tiles" id="items"></div>
         <h3>Game pieces</h3><div class="tiles" id="gpieces"></div>
@@ -856,7 +876,8 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
       </div>
       <div data-pane="anim" hidden>
         <div class="g2" style="grid-template-columns:72px 90px 1fr"><label class="lab" for="dur">Length (s)</label><input class="in" id="dur" type="number" min="0.5" max="60" step="0.5"><span></span></div>
-        <label class="chk"><input type="checkbox" id="autokey" checked> Auto key: moving an animated object records a key</label>
+        <label class="chk"><input type="checkbox" id="autokey" checked> Auto key: once a model has one key, moving it makes a new key by itself</label>
+        <p class="empty" style="padding:2px 0 8px">How: tap a model → press <b>◆</b> on the timeline → press <b>⏭</b> → move the model → <b>⏭</b> → move again… then press ▶.</p>
         <h3 id="keyTitle">Keys</h3>
         <div class="row" style="margin-bottom:10px">
           <button class="b" id="addKey">Add key</button>
@@ -1284,7 +1305,7 @@ view.addEventListener('drop',e=>{e.preventDefault();dropEl?.remove();dropEl=null
 
 /* ---------- panels ---------- */
 $('#tabs').onclick=e=>{const t=e.target.closest('button');if(t)showTab(t.dataset.tab)};
-function showTab(n){if(n==='phys')setTimeout(physRender);if(n==='game')gGame();$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===n));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==n)}
+function showTab(n){document.body.classList.toggle('animtab',n==='anim');if(n==='anim')renderKeys();if(n==='phys')setTimeout(physRender);if(n==='game')gGame();$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===n));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==n)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a)addObject(a.dataset.add)});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- object folders, cut / copy / paste ---------- */
@@ -3440,12 +3461,62 @@ addEventListener('keydown',e=>{if(e.key==='Escape')toolPop(false)});
 $('#toolPop').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;toolPop(false);
   if(!sel||sel.userData.light){toast('Tap a model first, then pick this');return}
   if(a.dataset.act==='skin')skinPick();else openSound()});
+
+/* ---------- 3D text: the phone's own fonts draw the words (any language), we trace the letters and give them depth ---------- */
+function text3D(str,color){
+  const fs=str.length>16?110:150,pad=Math.ceil(fs*.35),font=`700 ${fs}px "Noto Sans","Noto Sans Devanagari","Nirmala UI","Mangal","Noto Sans Arabic","Noto Sans CJK SC",system-ui,sans-serif`;
+  const c=document.createElement('canvas'),g0=c.getContext('2d',{willReadFrequently:true});g0.font=font;
+  const m=g0.measureText(str),asc=Math.ceil(m.actualBoundingBoxAscent||fs*.9),dsc=Math.ceil(m.actualBoundingBoxDescent||fs*.3);
+  const l=Math.ceil(m.actualBoundingBoxLeft||0),r=Math.ceil(m.actualBoundingBoxRight||m.width);
+  const W=Math.min(4096,l+r+pad*2),H=asc+dsc+pad*2;c.width=W;c.height=H;
+  const g=c.getContext('2d',{willReadFrequently:true});g.font=font;g.fillStyle='#fff';g.textBaseline='alphabetic';g.fillText(str,pad+l,pad+asc);
+  const px=g.getImageData(0,0,W,H).data,V=new Float32Array(W*H);let any=0;for(let i=0;i<W*H;i++){V[i]=px[i*4+3]/255;if(V[i]>.5)any=1}
+  if(!any)return null;
+  const v=(x,y)=>(x<1||y<1||x>=W-1||y>=H-1)?0:V[y*W+x],T=.5,P={},adj={};
+  const pt=(k,x0,y0,x1,y1)=>{if(!P[k]){const a=v(x0,y0),b=v(x1,y1),f=Math.abs(b-a)<1e-6?.5:(T-a)/(b-a);P[k]=[x0+(x1-x0)*f,y0+(y1-y0)*f]}return k};
+  const link=(a,b)=>{(adj[a]||(adj[a]=[])).push(b);(adj[b]||(adj[b]=[])).push(a)};
+  for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){
+    const tl=v(x,y)>T,tr=v(x+1,y)>T,br=v(x+1,y+1)>T,bl=v(x,y+1)>T;if(tl===tr&&tr===br&&br===bl)continue;
+    const E={t:()=>pt('h'+x+','+y,x,y,x+1,y),b:()=>pt('h'+x+','+(y+1),x,y+1,x+1,y+1),l:()=>pt('v'+x+','+y,x,y,x,y+1),r:()=>pt('v'+(x+1)+','+y,x+1,y,x+1,y+1)};
+    if(tl&&br&&!tr&&!bl){link(E.t(),E.l());link(E.r(),E.b())}
+    else if(tr&&bl&&!tl&&!br){link(E.t(),E.r());link(E.l(),E.b())}
+    else{const e=[];if(tl!==tr)e.push(E.t());if(tr!==br)e.push(E.r());if(bl!==br)e.push(E.b());if(tl!==bl)e.push(E.l());if(e.length===2)link(e[0],e[1])}}
+  const seen=new Set(),loops=[];
+  for(const k0 in adj){if(seen.has(k0))continue;const L=[];let prev=null,k=k0;
+    while(k&&!seen.has(k)){seen.add(k);L.push(P[k]);const n=adj[k].find(q=>q!==prev&&!seen.has(q));prev=k;k=n}
+    if(L.length>=6)loops.push(L)}
+  /* drop points that sit on a straight line */
+  const simp=L=>{const o=[L[0]];for(let i=1;i<L.length;i++){const a=o[o.length-1],b=L[i],c2=L[(i+1)%L.length];const dx=c2[0]-a[0],dy=c2[1]-a[1],d=Math.hypot(dx,dy)||1;if(Math.abs((b[0]-a[0])*dy-(b[1]-a[1])*dx)/d>.35)o.push(b)}return o.length>=3?o:L};
+  const area=L=>{let s2=0;for(let i=0;i<L.length;i++){const a=L[i],b=L[(i+1)%L.length];s2+=a[0]*b[1]-b[0]*a[1]}return s2/2};
+  const inside=(p,L)=>{let c3=false;for(let i=0,j=L.length-1;i<L.length;j=i++){const a=L[i],b=L[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c3=!c3}return c3};
+  const LP=loops.map(simp).filter(L=>Math.abs(area(L))>4).map(L=>({L,a:Math.abs(area(L))}));
+  LP.forEach(o=>{o.par=LP.filter(q=>q!==o&&q.a>o.a&&inside(o.L[0],q.L));o.depth=o.par.length});
+  const S=fs,shapes=[],toV=L=>L.map(([x,y])=>new THREE.Vector2(x/S,-y/S));
+  for(const o of LP.filter(o=>o.depth%2===0)){const sh=new THREE.Shape(toV(o.L));
+    LP.filter(h=>h.depth===o.depth+1&&h.par.includes(o)).forEach(h=>sh.holes.push(new THREE.Path(toV(h.L))));shapes.push(sh)}
+  if(!shapes.length)return null;
+  let geo=new THREE.ExtrudeGeometry(shapes,{depth:.22,bevelEnabled:true,bevelThickness:.03,bevelSize:.012,bevelSegments:2,curveSegments:4});
+  geo=new THREE.BufferGeometry().copy(geo);geo.computeBoundingBox();const bb=geo.boundingBox,cx=(bb.min.x+bb.max.x)/2,cz=(bb.min.z+bb.max.z)/2;
+  geo.translate(-cx,-bb.min.y,-cz);geo.computeVertexNormals();
+  const mesh=new THREE.Mesh(geo,mat(color,{roughness:.45}));mesh.castShadow=mesh.receiveShadow=true;mesh.name=str+' letters';
+  const grp=new THREE.Group();grp.add(mesh);return grp;
+}
+function txSpot(o){/* new words go side by side, never on top of each other */
+  const others=root.children.filter(q=>q!==o&&q.visible).map(q=>new THREE.Box3().setFromObject(q).expandByScalar(.1));
+  const w=new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).x+.4,tx=Math.round(orbit.target.x*2)/2,tz=Math.round(orbit.target.z*2)/2;
+  for(let row=0;row<8;row++)for(const k of [0,1,-1,2,-2]){o.position.set(tx+k*w,0,tz-row*1.2);o.updateMatrixWorld(true);if(!others.some(b=>b.intersectsBox(new THREE.Box3().setFromObject(o))))return}
+  o.position.set(tx,0,tz)}
+$('#tx-form').onsubmit=e=>{e.preventDefault();const inp=$('#tx-in'),str=inp.value.replace(/\s+/g,' ').trim();if(!str){toast('Type a word first, in any language');inp.focus();return}
+  let o=null;try{o=text3D(str,$('#tx-col').value)}catch(err){console.error(err)}
+  if(!o){toast('This phone has no font for that writing. Try other letters.');return}
+  o.name=uniqueName(str.length>18?str.slice(0,18)+'…':str);root.add(o);txSpot(o);toFloor(o);select(o);commit();if(typeof focusOn==='function')focusOn(o);inp.value='';inp.blur();toast(`Made "${str}" in 3D. Move, turn or paint it like any model.`)};
 $('#snap').onclick=()=>{snapOn=!snapOn;$('#snap').classList.toggle('on',snapOn);tc.setTranslationSnap(snapOn?.5:null);tc.setRotationSnap(snapOn?15*D:null);tc.setScaleSnap(snapOn?.25:null);toast(snapOn?'Snap on: 0.5 m, 15°':'Snap off')};
 
 /* ---------- animation ---------- */
 const scrub=$('#scrub'),tq=new THREE.Quaternion(),tq2=new THREE.Quaternion(),te=new THREE.Euler();
 function syncDuration(){scrub.max=duration;$('#dur').value=duration;if(time>duration)time=0;updTime()}
-function updTime(){scrub.value=time;$('#tm').textContent=`${time.toFixed(2)} / ${duration.toFixed(2)} s`}
+function updTime(){scrub.value=time;$('#tm').textContent=`${time.toFixed(2)} / ${duration.toFixed(2)} s`;kfState()}
+function kfState(){const b=$('#kfBtn');if(!b)return;const on=!!sel?.userData.keys?.some(x=>Math.abs(x.t-time)<.02);b.classList.toggle('on',on);b.title=on?'There is a key here. Move the model to change it.':'Key: remember where the model is at this time'}
 function sample(o,t){
   const k=o.userData.keys;if(!k?.length)return;
   let a=k[0],b=k[0],f=0;
@@ -3462,13 +3533,17 @@ function setKey(o,t){
   const key={t:Math.round(t*100)/100,p:o.position.toArray(),r:[o.rotation.x,o.rotation.y,o.rotation.z],s:o.scale.toArray()};
   const i=k.findIndex(x=>Math.abs(x.t-key.t)<.02);if(i>=0)k[i]=key;else k.push(key);k.sort((a,b)=>a.t-b.t);
 }
-function autoKey(){if(sel&&$('#autokey').checked&&sel.userData.keys?.length)setKey(sel,time)}
+function autoKey(){if(sel&&$('#autokey').checked&&sel.userData.keys?.length){setKey(sel,time);renderKeys()}}
+$('#kfBtn').onclick=()=>{if(!sel){toast('First tap a model, then press ◆');return}const first=!sel.userData.keys?.length;setKey(sel,time);commit();renderKeys();
+  toast(first?`◆ Key 1 at ${time.toFixed(1)} s. Now press ⏭ (or drag the slider) and move the model: each move makes a key by itself.`:`◆ Key at ${time.toFixed(2)} s`)};
+$('#kfNext').onclick=()=>{if(playing)togglePlay();let t=Math.round((time+1)*100)/100;if(t>duration){if(duration<60){duration=Math.min(60,Math.ceil(t));syncDuration();toast(`Animation is now ${duration} s long`)}else t=duration}
+  time=t;applyTime(time);updTime();renderKeys()};
 function renderKeys(){
   const k=sel?.userData.keys||[];
   $('#keyTitle').textContent=sel?`Keys for ${sel.name}`:'Keys';
   $('#keys').innerHTML=!sel?'<div class="empty">Select an object to animate it.</div>':k.length?k.map(x=>`<button data-t="${x.t}">◆ ${x.t.toFixed(2)} s</button>`).join(''):'<div class="empty">No keys yet.</div>';
   $('#ticks').innerHTML=k.map(x=>`<span style="left:${x.t/duration*100}%"></span>`).join('');
-  ['addKey','delKey','clrKey'].forEach(id=>$('#'+id).disabled=!sel);
+  ['addKey','delKey','clrKey'].forEach(id=>$('#'+id).disabled=!sel);kfState();
 }
 $('#keys').onclick=e=>{const t=e.target.dataset.t;if(t==null)return;time=+t;applyTime(time);updTime()};
 $('#addKey').onclick=()=>{if(!sel)return;setKey(sel,time);commit();toast(`Key at ${time.toFixed(2)} s`)};
