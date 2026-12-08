@@ -49,6 +49,9 @@ body:not(.animtab) .play{display:none}
 .ticks{position:absolute;left:8px;right:8px;top:2px;height:8px;pointer-events:none}
 .ticks span{position:absolute;width:8px;height:8px;margin-left:-4px;background:var(--key);transform:rotate(45deg);border-radius:1px}
 .tm{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px;color:var(--mute)}
+.tabs .pmin{order:9;flex:none;width:40px;margin-left:auto;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}
+.app.pdown .tabs .pmin{transform:rotate(180deg)}
+@media (min-width:761px){.tabs .pmin{display:none}}
 .panel{border-left:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;min-height:0;background:var(--bg)}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
 .tabs button{border:0;background:none;height:44px;cursor:pointer;font:500 14px 'Space Grotesk',system-ui,sans-serif;color:var(--mute);border-bottom:2px solid transparent}
@@ -227,7 +230,12 @@ h3:first-child{margin-top:2px}
 .tsec .tp-h small{font:400 12px Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0;color:var(--mute)}
 .tsec.ts-a{--sc:#2563eb}.tsec.ts-b{--sc:#9333ea}.tsec.ts-c{--sc:#059669}.tsec.ts-d{--sc:#d97706}
 .tsec .tt.on{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 16%,var(--bg))}.tsec .tt.on .tic{color:var(--sc)}
-.toolpop{max-height:calc(100dvh - 90px);overflow-y:auto}
+.toolpop{max-height:calc(100dvh - 90px);overflow-y:auto;width:min(340px,calc(100vw - 24px));padding:8px}
+.toolpop .tsec{padding:5px 6px 6px;margin-bottom:6px;border-radius:12px}.toolpop .tsec:last-child{margin-bottom:0}
+.toolpop .tsec .tp-h{margin:0 2px 4px;font-size:11px}.toolpop .tsec .tp-h small{display:none}
+.toolpop .tp-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.toolpop .tt{padding:6px 2px 4px;gap:1px;font-size:11px;border-radius:10px}.toolpop .tt .tic{width:20px;height:20px}
+#toolNm{font-weight:600}
 .tt{display:grid;justify-items:center;gap:5px;padding:10px 4px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 12.5px Inter,system-ui,sans-serif;cursor:pointer}
 .tt:hover{border-color:var(--acc)}
 .tt.on{background:color-mix(in srgb,var(--acc) 14%,var(--bg));border-color:var(--acc);color:var(--ink)}
@@ -271,7 +279,20 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
 .p3{position:fixed;inset:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));z-index:35;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);padding:14px 16px;display:flex;flex-direction:column;gap:10px;max-width:760px;margin:0 auto}
 .p3 .sp{flex:1}
 .p3box{border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 7%,var(--bg));border-radius:14px;padding:10px 12px 12px;margin-bottom:8px;display:grid;gap:2px}
+.txseg{display:flex;gap:4px;margin-top:8px}.txseg .b{flex:1;height:34px;font-size:13px}.txseg .b.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .txrow{display:flex;gap:8px;margin-top:8px;align-items:center}.txrow .in{flex:1;min-width:0;margin:0;font-size:16px}.txrow .col{flex:none;width:44px;height:40px}.txrow .b{flex:none;height:40px}
+.svscrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.35);display:grid;place-items:end center;padding:12px}
+@media (min-width:600px){.svscrim{place-items:center}}
+.svsheet{width:min(420px,100%);background:var(--bg);color:var(--ink);border-radius:18px;padding:16px;display:grid;gap:8px;box-shadow:0 20px 50px rgba(0,0,0,.3);margin-bottom:env(safe-area-inset-bottom,0px)}
+.svh{font:700 20px 'Space Grotesk',system-ui,sans-serif}.svsheet .in{margin:0;font-size:16px}
+.svpic{display:flex;gap:10px;align-items:center}.svimg{flex:none;width:108px;height:86px;border-radius:12px;border:1px solid var(--line);background:var(--soft) center/cover no-repeat;display:grid;place-items:center;color:var(--mute);font-size:12px;text-align:center}
+.svbtns{display:grid;gap:6px;min-width:0;flex:1}.svbtns .b{height:34px;font-size:13px;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.p3seq{display:grid;gap:2px;padding:8px 10px;margin-bottom:8px;border-radius:12px;background:var(--soft)}.p3seq b{font:700 16px 'Space Grotesk',system-ui,sans-serif}.p3seq span{font-size:13px;color:var(--mute)}
+.p3dots{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}.p3dots i{font-style:normal;font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.p3dots i.done{background:#22a06b;border-color:#22a06b;color:#fff}.p3dots i.skip{text-decoration:line-through}.p3dots i.now{border-color:var(--acc);color:var(--acc);font-weight:600}
+.p3flash{animation:p3fl .35s}@keyframes p3fl{from{filter:brightness(2.2)}}
+.p3clean{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px}.p3clean figure{margin:0;flex:none;width:76px;text-align:center;font-size:11px;color:var(--mute);cursor:pointer}
+.p3clean img{width:76px;height:76px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
 .p3box b{font:700 16px 'Space Grotesk',system-ui,sans-serif}.p3box>span{font-size:13px;color:var(--mute)}
 .p3two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.p3two .b{height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
 .p3big{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 12px}
@@ -470,6 +491,7 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
 .sp{display:none}
 .app{grid-template-columns:1fr;grid-template-rows:52% 48%}
 .panel{border-left:0;border-top:1px solid var(--line)}
+.app.pdown{grid-template-rows:1fr auto}.app.pdown .panel .body{display:none}
 .lbl{display:none}
 .bar .brand span{display:none}
 .pname{width:120px}
@@ -689,7 +711,7 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
   <button class="b pri" id="gplay" data-gameonly hidden title="Play the game (G)">▶ Play</button>
 </header>
 <nav class="toolrow" aria-label="Tools">
-  <button class="b toolbtn" id="toolBtn" aria-haspopup="true" aria-expanded="false" title="Tools"><span id="toolIc"><svg class="tic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3"/></svg></span><span id="toolNm">Move</span><span class="car">▾</span></button>
+  <button class="b toolbtn" id="toolBtn" aria-haspopup="true" aria-expanded="false" title="Tools"><span id="toolIc"><svg class="tic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3m3-3 3 3M12 21l-3-3m3 3 3-3M3 12l3-3m-3 3 3 3M21 12l-3-3m3 3-3 3"/></svg></span><span id="toolNm">Tools</span><span class="car">▾</span></button>
   <div class="toolpop" id="toolPop" hidden>
    <div id="modes">
    <div class="tsec ts-a"><div class="tp-h">Move &amp; size<small>pick it up, turn it, make it bigger</small></div><div class="tp-g">
@@ -715,6 +737,15 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
   </div>
   <div class="grp"><button class="b" id="snap" title="Snap to grid">Snap</button><button class="b" id="joyBtn" title="Show the joystick to move around">Joystick</button></div>
 </nav>
+<div class="svscrim" id="svSheet" hidden><form class="svsheet" id="svForm" role="dialog" aria-label="Save">
+  <b class="svh">Save</b>
+  <label class="lab" for="sv-name">Name</label><input class="in" id="sv-name" maxlength="60" autocomplete="off">
+  <div class="lab">Photo on the Home page</div>
+  <div class="svpic"><div class="svimg" id="sv-img"></div><div class="svbtns"><button class="b" type="button" id="sv-add">📷 Add photo</button><button class="b" type="button" id="sv-shot">🎬 Use the 3D view</button><button class="b" type="button" id="sv-rm">Remove</button></div></div>
+  <input type="file" id="sv-file" accept="image/*" hidden>
+  <div class="row"><button class="b" type="button" id="sv-x">Cancel</button><span class="sp"></span><button class="b pri" type="submit">Save</button></div>
+</form></div>
+<input type="file" id="pm-file" accept="image/*" hidden>
 <div class="menu" id="fileMenu" hidden role="menu" aria-label="File">
   <button class="b" id="new" role="menuitem">New</button>
   <button class="b" id="open" role="menuitem">Open…</button>
@@ -792,7 +823,7 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
     </div>
   </section>
   <aside class="panel">
-    <nav class="tabs" id="tabs">
+    <nav class="tabs" id="tabs"><button class="pmin" id="pmin" type="button" aria-label="Lower the panel" title="Lower the panel">▾</button>
       <button data-tab="add" class="on">Add</button>
       <button data-tab="objects">Objects</button>
       <button data-tab="edit">Edit</button>
@@ -803,8 +834,9 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
     <div class="body">
       <div data-pane="add">
         <div class="p3box"><b>Photo to 3D</b><span>Turn a photo into a model</span><div class="p3two"><button class="b pri" id="photo3dCam"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg> Camera</button><button class="b pri" id="photo3dGal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 6-5 4 3 3-2 5 4"/></svg> Gallery</button></div></div>
-        <form class="p3box txbox" id="tx-form"><b>3D Text</b><span>Type in any language: हिंदी, English, اردو, বাংলা, 日本語…</span>
-          <div class="txrow"><input class="in" id="tx-in" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="नमस्ते / Hello" aria-label="Text to make in 3D"><input type="color" class="col" id="tx-col" value="#ff6a1a" aria-label="Text colour"><button class="b pri" id="tx-make" type="submit">Make</button></div></form>
+        <form class="p3box txbox" id="tx-form"><b>Text to 3D</b><span>Write a thing in any language and it is made: ball, गाय, ghar, kursi, car, star… Or make the words as 3D letters.</span>
+          <div class="seg txseg" id="tx-mode" role="radiogroup" aria-label="What to make"><button class="b on" type="button" data-tm="thing" role="radio" aria-checked="true">🧸 The thing</button><button class="b" type="button" data-tm="letters" role="radio" aria-checked="false">Aa Letters</button></div>
+          <div class="txrow"><input class="in" id="tx-in" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="ball / गाय / ghar / नमस्ते" aria-label="Text to make in 3D"><input type="color" class="col" id="tx-col" value="#ff6a1a" aria-label="Text colour"><button class="b pri" id="tx-make" type="submit">Make</button></div></form>
         <h3>Shapes</h3><div class="tiles" id="shapes"></div>
         <h3>Items</h3><div class="tiles" id="items"></div>
         <h3>Game pieces</h3><div class="tiles" id="gpieces"></div>
@@ -937,7 +969,8 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
     <div class="p3busy" id="p3-busy" hidden>Working…</div>
   </div>
   <div class="p3ai" id="p3-ai" hidden aria-live="polite"><span class="p3aiDot" aria-hidden="true"></span><span id="p3-aiT">AI</span><span class="sp"></span><button class="b" id="p3-dview" hidden aria-pressed="false">See depth</button><i id="p3-aiBar"></i></div>
-  <div class="row" id="p3-snapRow" hidden><button class="b" id="p3-camx">Cancel</button><span class="sp"></span><button class="b pri" id="p3-snap">Snap photo</button></div>
+  <div id="p3-snapRow" hidden><div class="p3seq"><b id="p3-seqT">1/6 · Front</b><span id="p3-seqH">Point at the front of the object</span><div class="p3dots" id="p3-dots"></div></div>
+    <div class="row"><button class="b" id="p3-camx">✕ Cancel</button><button class="b" id="p3-retake" hidden>↶ Retake</button><span class="sp"></span><button class="b" id="p3-skip">Skip ⏭</button><button class="b pri" id="p3-snap">📸 Snap</button></div></div>
   <div class="p3tools" data-p3="1" hidden>
     <p class="empty" id="p3-msg" style="padding:0">I picked the main object for you (the bright part). If something is wrong, fix it with these tools.</p>
     <div class="row p3sel">
@@ -951,6 +984,7 @@ body:has(#ptbar:not([hidden])) .toolpanel.min{top:62px}
     <div class="row"><button class="b" id="p3-undo">↶ Undo</button><span class="sp"></span><button class="b pri" id="p3-next">Next: make 3D</button></div>
   </div>
   <div class="p3tools" data-p3="2" hidden>
+    <div id="p3-cleanW" hidden><div class="lab" style="margin:0 0 4px">✨ Clean photos: each side cut out by the AI. Tap one to see its depth.</div><div class="p3clean" id="p3-clean"></div></div>
     <p class="empty" id="p3-guess" style="padding:0"></p>
     <p class="p3tip" id="p3-tip">👆 Tap a shape: you see it in 3D above. Drag it to turn it. Then press <b>✓ Use this model</b>. <b>🔎 Smart match</b> knows 100+ everyday things, animals and people; <b>☁️ Cloud AI</b> can make anything, with its back side.</p>
     <div class="seg p3kind" id="p3-kind"><button class="b" data-k="match">🔎 Smart match <small>knows 100+ things</small></button><button class="b" data-k="pro">☁️ Cloud AI <small>like Tripo · 7 AIs</small></button><button class="b" data-k="ai">📱 Phone AI <small>works offline</small></button><button class="b" data-k="hull">From all photos</button><button class="b" data-k="puffy" hidden>Simple shape</button><button class="b" data-k="round">Round (spin)</button><button class="b" data-k="flat">Flat cut-out</button></div>
@@ -1235,7 +1269,21 @@ let lastSaved='';
 function localSave(){const B=DOCS[docKey],r=B.pid&&LIB.map.get(B.pid);if(!r)return false;
   r.data=cur;r.updated=Date.now();if(docKey==='game'&&r.autoName&&GSET.title)r.name=GSET.title;libPut(r);lastSaved=cur;return true}
 $('#undo').onclick=undo;$('#redo').onclick=redo;
-$('#save').onclick=async()=>{if(!localSave()){toast('Could not save here. Use Save file.');return}toast(await LIB.last?'Saved':'This browser blocked saving here. Use Save file.')};
+async function quickSave(){if(!localSave()){toast('Could not save here. Use Save file.');return}toast(await LIB.last?'Saved':'This browser blocked saving here. Use Save file.')}
+const SV={cover:undefined};
+function svPic(){const el=$('#sv-img');el.style.backgroundImage=SV.cover?`url("${SV.cover}")`:'';el.textContent=SV.cover?'':'No photo yet';$('#sv-rm').hidden=!SV.cover}
+function picData(file,cb){const im=new Image();im.onload=()=>{const k=Math.min(1,480/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);cb(c.toDataURL('image/jpeg',.82))};im.onerror=()=>toast('That picture could not be opened');im.src=URL.createObjectURL(file)}
+$('#save').onclick=()=>{const B=DOCS[docKey],r=B.pid&&LIB.map.get(B.pid);if(!r){quickSave();return}
+  $('#sv-name').value=r.name||'';SV.cover=r.cover;svPic();$('#svSheet').hidden=false;setTimeout(()=>$('#sv-name').focus(),50)};
+$('#sv-add').onclick=()=>$('#sv-file').click();
+$('#sv-file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)picData(f,d=>{SV.cover=d;svPic()})};
+$('#sv-shot').onclick=()=>{try{SV.cover=thumbOf(cur);svPic()}catch{toast('Could not take a picture of the 3D view')}};
+$('#sv-rm').onclick=()=>{SV.cover=undefined;svPic()};
+$('#sv-x').onclick=()=>$('#svSheet').hidden=true;
+$('#svSheet').onclick=e=>{if(e.target.id==='svSheet')$('#svSheet').hidden=true};
+$('#svForm').onsubmit=async e=>{e.preventDefault();const B=DOCS[docKey],r=B.pid&&LIB.map.get(B.pid);$('#svSheet').hidden=true;if(!r){quickSave();return}
+  const v=$('#sv-name').value.trim();if(v&&v!==r.name){r.name=v;r.autoName=false}r.cover=SV.cover;if(!SV.cover)delete r.cover;await quickSave();syncDocUI()};
 
 async function saveFile(name,data){
   const dl=await dlP;
@@ -1304,7 +1352,9 @@ view.addEventListener('dragleave',e=>{if(e.target===dropEl){dropEl.remove();drop
 view.addEventListener('drop',e=>{e.preventDefault();dropEl?.remove();dropEl=null;const f=e.dataTransfer.files[0];if(f)openFile(f)});
 
 /* ---------- panels ---------- */
-$('#tabs').onclick=e=>{const t=e.target.closest('button');if(t)showTab(t.dataset.tab)};
+$('#tabs').onclick=e=>{const t=e.target.closest('button');if(!t)return;const app=t.closest('.app');
+  if(t.id==='pmin'){app.classList.toggle('pdown');t.setAttribute('aria-label',app.classList.contains('pdown')?'Raise the panel':'Lower the panel');setTimeout(()=>dispatchEvent(new Event('resize')),30);return}
+  if(app.classList.contains('pdown')){app.classList.remove('pdown');setTimeout(()=>dispatchEvent(new Event('resize')),30)}showTab(t.dataset.tab)};
 function showTab(n){document.body.classList.toggle('animtab',n==='anim');if(n==='anim')renderKeys();if(n==='phys')setTimeout(physRender);if(n==='game')gGame();$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===n));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==n)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a)addObject(a.dataset.add)});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1900,40 +1950,59 @@ function joyStep(dt){
 /* Each photo becomes a "shot": a small copy for finding the object, a bigger copy for the texture, and a mask of the object. */
 const P3={shots:[],cur:0,stream:null,tool:'add',kind:'puffy',hist:[]};
 const p3=$('#p3'),p3img=$('#p3-img'),p3draw=$('#p3-draw'),p3v=$('#p3-video');
-const VIEWS={front:'Front',side:'Right side',back:'Back',left:'Left side',top:'Top'};
-function p3Step(n){['p3s1','p3s2','p3s3'].forEach((id,i)=>$('#'+id).classList.toggle('on',i===n));$$('[data-p3]').forEach(e=>e.hidden=+e.dataset.p3!==n);P3.step=n;
+const VIEWS={front:'Front',side:'Right side',left:'Left side',top:'Top',bottom:'Bottom',back:'Back'};
+const SEQ=['front','side','left','top','bottom','back'],SEQ_TIP={front:'Point at the front of the object',side:'Now walk to its right side (or turn the object)',left:'Now its left side',top:'Hold the phone above it, looking down',bottom:'Tip it over to show the bottom, or Skip',back:'Last one: from behind'};
+function cleanShot(s,dep){const b=maskBox(s);if(b.w<=0)return '';const pad=Math.round(Math.max(b.w,b.h)*.08),x0=Math.max(0,b.x0-pad),y0=Math.max(0,b.y0-pad),w=Math.min(s.W,b.x1+pad+1)-x0,h=Math.min(s.H,b.y1+pad+1)-y0;
+  const src=dep&&s.depth?depthImage(s).data:s.img,id=new ImageData(w,h),d=id.data;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const k=(y+y0)*s.W+x+x0,o=(y*w+x)*4;if(s.mask[k]){d[o]=src[k*4];d[o+1]=src[k*4+1];d[o+2]=src[k*4+2];d[o+3]=255}else{d[o]=d[o+1]=d[o+2]=255;d[o+3]=255}}
+  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').putImageData(id,0,0);return c.toDataURL('image/png')}
+function p3Clean(){const el=$('#p3-clean');if(!el)return;const L=P3.shots.filter(s=>s.mask);$('#p3-cleanW').hidden=!L.length;
+  el.innerHTML=L.map(s=>`<figure data-ci="${P3.shots.indexOf(s)}"><img alt="Clean ${esc(VIEWS[s.view]||s.view)} photo" src="${cleanShot(s,s.showDep)}"><figcaption>${esc(VIEWS[s.view]||s.view)}${s.showDep?' · depth':''}</figcaption></figure>`).join('')}
+document.addEventListener('click',e=>{const f=e.target.closest('#p3-clean [data-ci]');if(!f)return;const s=P3.shots[+f.dataset.ci];if(!s)return;if(!s.depth){toast('Depth comes from the Phone AI. Turn it on in step 2 to see it.');return}s.showDep=!s.showDep;p3Clean()});
+function p3Step(n){if(n===2)setTimeout(p3Clean,0);['p3s1','p3s2','p3s3'].forEach((id,i)=>$('#'+id).classList.toggle('on',i===n));$$('[data-p3]').forEach(e=>e.hidden=+e.dataset.p3!==n);P3.step=n;
   $('#p3-shots').hidden=n===0&&!P3.shots.length;p3draw.style.pointerEvents=n===1?'auto':'none';if(P3.shots.length){$('#p3-stage').hidden=n===2;p3Show()}p3AiShow();if(n===2)p3PrevSoon(0);else p3PrevHide()}
 function p3Open(src){p3.hidden=false;if(!P3.shots.length)p3Reset();if(src==='cam')p3Camera();else if(src==='gal')$('#p3-file').click()}
-function p3Reset(){SM.cat=null;SM.user=false;SM.hman=false;SM.fail='';p3StopCam();P3.shots=[];P3.cur=0;P3.hist=[];P3.dview=false;P3.pro=null;P3.userKind=false;$('#p3-again').hidden=true;$('#p3-pick').hidden=false;p3v.hidden=true;$('#p3-stage').hidden=true;$('#p3-snapRow').hidden=true;p3Shots();p3Step(0)}
+function p3Reset(){SM.cat=null;SM.user=false;SM.hman=false;SM.fail='';p3StopCam();P3.shots=[];P3.seqSkip=new Set();P3.seqLast=null;P3.cur=0;P3.hist=[];P3.dview=false;P3.pro=null;P3.userKind=false;$('#p3-again').hidden=true;$('#p3-pick').hidden=false;p3v.hidden=true;$('#p3-stage').hidden=true;$('#p3-snapRow').hidden=true;p3Shots();p3Step(0)}
 function p3StopCam(){if(P3.stream){P3.stream.getTracks().forEach(t=>t.stop());P3.stream=null}}
 function p3Close(){p3StopCam();p3.hidden=true;p3PrevHide();cloudStop()}
 $('#p3-close').onclick=p3Close;
 $('#photo3dCam').onclick=()=>p3Open('cam');$('#photo3dGal').onclick=()=>p3Open('gal');
 $('#p3-cam').onclick=()=>p3Camera();$('#p3-gal').onclick=()=>$('#p3-file').click();
 async function p3Camera(){
+  P3.seqSkip=P3.seqSkip||new Set();P3.seqI=SEQ.findIndex(v=>!shotOf(v)&&!P3.seqSkip.has(v));if(P3.seqI<0){P3.seqSkip.clear();P3.seqI=SEQ.findIndex(v=>!shotOf(v));if(P3.seqI<0)P3.seqI=0}P3.seqLast=null;seqShow();
   try{P3.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280}},audio:false});
     p3v.srcObject=P3.stream;await p3v.play();$('#p3-pick').hidden=true;$('#p3-stage').hidden=true;p3v.hidden=false;$('#p3-snapRow').hidden=false;$$('[data-p3]').forEach(e=>e.hidden=true)}
   catch{$('#p3-take').click()}
 }
+function seqShow(){const v=SEQ[P3.seqI]||'front';$('#p3-seqT').textContent=`${P3.seqI+1}/6 · ${VIEWS[v]}`;$('#p3-seqH').textContent=SEQ_TIP[v];
+  $('#p3-dots').innerHTML=SEQ.map((k,i)=>`<i class="${shotOf(k)?'done':P3.seqSkip?.has(k)?'skip':''}${i===P3.seqI?' now':''}">${VIEWS[k]}</i>`).join('');$('#p3-retake').hidden=!P3.seqLast}
+function seqNext(){let i=P3.seqI;for(let k=1;k<=SEQ.length;k++){const j=(P3.seqI+k)%SEQ.length;if(!shotOf(SEQ[j])&&!P3.seqSkip.has(SEQ[j])&&j>P3.seqI){i=j;break}}
+  if(i===P3.seqI||P3.shots.length>=6){seqFinish();return}P3.seqI=i;seqShow()}
+function seqFinish(){p3StopCam();p3v.hidden=true;$('#p3-snapRow').hidden=true;if(P3.shots.length){$('#p3-pick').hidden=true;$('#p3-stage').hidden=false;P3.cur=Math.max(0,P3.shots.indexOf(shotOf('front')));p3Shots();p3Step(1);
+  toast(`${P3.shots.length} photo${P3.shots.length>1?'s':''} taken. Check each one, then press Next.`)}else{$('#p3-pick').hidden=false;p3Step(0)}}
+$('#p3-skip').onclick=()=>{P3.seqSkip.add(SEQ[P3.seqI]);seqNext()};
+$('#p3-retake').onclick=()=>{const s=P3.seqLast;if(!s)return;const i=P3.shots.indexOf(s);if(i>=0)P3.shots.splice(i,1);P3.seqI=SEQ.indexOf(s.view);P3.seqLast=null;P3.cur=Math.max(0,Math.min(P3.cur,P3.shots.length-1));p3Shots();seqShow();toast('Take it again')};
 $('#p3-camx').onclick=()=>{p3StopCam();p3v.hidden=true;$('#p3-snapRow').hidden=true;if(P3.shots.length){$('#p3-stage').hidden=false;p3Step(1)}else{$('#p3-pick').hidden=false;p3Step(0)}};
-$('#p3-snap').onclick=()=>{const c=document.createElement('canvas');c.width=p3v.videoWidth;c.height=p3v.videoHeight;c.getContext('2d').drawImage(p3v,0,0);p3StopCam();$('#p3-snapRow').hidden=true;p3v.hidden=true;p3Add(c)};
+$('#p3-snap').onclick=()=>{if(!P3.stream){$('#p3-take').click();return}const c=document.createElement('canvas');c.width=p3v.videoWidth;c.height=p3v.videoHeight;c.getContext('2d').drawImage(p3v,0,0);
+  const v=SEQ[P3.seqI]||'front';P3.seqSkip.delete(v);const s=p3Add(c,v,true);if(!s)return;P3.seqLast=s;p3v.classList.remove('p3flash');void p3v.offsetWidth;p3v.classList.add('p3flash');seqNext()};
 for(const id of ['p3-take','p3-file'])$('#'+id).onchange=async e=>{const fs=[...e.target.files];e.target.value='';
   for(const f of fs.slice(0,6)){await new Promise(res=>{const im=new Image();im.onload=()=>{p3Add(im);URL.revokeObjectURL(im.src);res()};im.onerror=()=>{toast('That picture could not be opened');res()};im.src=URL.createObjectURL(f)})}};
-function p3Add(src){
+function p3Add(src,want,quiet){
   if(P3.shots.length>=6){toast('Up to 6 photos');return}
   const sw=src.videoWidth||src.naturalWidth||src.width,sh=src.videoHeight||src.naturalHeight||src.height;
   const mk=(lim)=>{const k=Math.min(1,lim/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.max(8,Math.round(sw*k));c.height=Math.max(8,Math.round(sh*k));c.getContext('2d',{willReadFrequently:true}).drawImage(src,0,0,c.width,c.height);return c};
   const small=mk(460),big=mk(1600),thumb=mk(120);
-  const used=new Set(P3.shots.map(s=>s.view)),view=['front','side','back','top','left'].find(v=>!used.has(v))||'front';
+  const used=new Set(P3.shots.map(s=>s.view)),view=want||SEQ.find(v=>!used.has(v))||'front';
   const s={W:small.width,H:small.height,img:small.getContext('2d').getImageData(0,0,small.width,small.height).data,small,big,thumb:thumb.toDataURL('image/jpeg',.8),view,mask:null};
   /* a saved copy of the photo: if the phone wipes a canvas while you are in the camera app, it is drawn again from this */
   big.toBlob(b=>{s.src=b},'image/jpeg',.92);
   for(const c of [big,small])c.addEventListener('contextrestored',async()=>{if(!s.src)return;try{const bm=await createImageBitmap(s.src);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);if(P3.shots[P3.cur]===s)p3Show()}catch(e){}});
   s.mask=autoMask(s);s.cmask=s.mask.slice();P3.shots.push(s);P3.cur=P3.shots.length-1;P3.hist=[];
+  if(quiet){p3Shots();aiQueue(s);return s}
   $('#p3-pick').hidden=true;$('#p3-stage').hidden=false;p3Shots();p3Step(1);
   const n=s.mask.reduce((a,b)=>a+b,0);
   $('#p3-msg').textContent=n?'I picked the main object for you (the bright part). If something is wrong, fix it with these tools.':'I could not find the object. Paint over it with Add, or use Magic tap.';
-  aiQueue(s);p3AiShow();
+  aiQueue(s);p3AiShow();return s;
 }
 /* thumbnails of all photos, with which side each one shows */
 function p3Shots(){
@@ -2626,7 +2695,7 @@ function puffyGeo(s,HM,thk,back,ai){
 }
 /* several photos: keep only the space that looks "inside" from every photo, then wrap a smooth skin around it */
 function hullGeo(HM){
-  const views=P3.shots.map(s=>({s,v:s.view,b:maskBox(s)})).filter(o=>o.b.w>0);
+  const views=P3.shots.map(s=>({s,v:s.view,b:maskBox(s)})).filter(o=>o.b.w>0&&o.v!=='bottom');
   const get=v=>views.find(o=>o.v===v);const fr=get('front')||get('back'),sd=get('side')||get('left'),tp=get('top');
   const w=fr.b.w/fr.b.h;let dep=sd?sd.b.w/sd.b.h:(tp?w*tp.b.h/tp.b.w:w*.6);
   const res=72,mxd=Math.max(w,1,dep),nx=Math.max(6,Math.round(res*w/mxd))+2,ny=Math.max(6,Math.round(res/mxd))+2,nz=Math.max(6,Math.round(res*dep/mxd))+2;
@@ -3432,7 +3501,7 @@ $('#p3-make').onclick=async()=>{
 /* modes / snap */
 let snapOn=false;
 function setMode(m){
-  $$('#modes .tt').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));{const t=$(`#modes [data-mode=${m}]`);if(t){$('#toolIc').innerHTML=t.querySelector('svg').outerHTML;$('#toolNm').textContent=t.querySelector('span').textContent}}toolPop(false);
+  $$('#modes .tt').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));{const t=$(`#modes [data-mode=${m}]`);if(t){$('#toolIc').innerHTML=t.querySelector('svg').outerHTML;$('#toolBtn').title='Tools (now: '+t.querySelector('span').textContent+')'}}toolPop(false);
   const was=shapeMode||cutMode||pointMode||paintMode||sculptMode;shapeMode=m==='shape';cutMode=m==='cut';pointMode=m==='point';paintMode=m==='paint';sculptMode=m==='sculpt';
   $('#shapeBox').hidden=!shapeMode;$('#cutBox').hidden=!cutMode;$('#pointBox').hidden=!pointMode;$('#paintBox').hidden=!paintMode;$('#sculptBox').hidden=!sculptMode;
   const TT={shape:'Shape',cut:'✂ Cut',point:'• Point tool',paint:'Paint brush',sculpt:'Sculpt'};$('#toolPanel').hidden=!TT[m];if(TT[m]){$('#tpTitle').textContent=TT[m];const small=matchMedia('(max-width:760px)').matches;$('#toolPanel').classList.toggle('min',small);$('#tpMin').textContent=small?'+':'–';if(m==='point')toast(coarse?'Aim with the + in the middle, then press Place point. Or tap anywhere.':'Click anywhere to place a point. Drag a blue point to move it.');else if(small)toast(`${TT[m]}: tap + for its options`)}
@@ -3506,7 +3575,76 @@ function txSpot(o){/* new words go side by side, never on top of each other */
   const w=new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).x+.4,tx=Math.round(orbit.target.x*2)/2,tz=Math.round(orbit.target.z*2)/2;
   for(let row=0;row<8;row++)for(const k of [0,1,-1,2,-2]){o.position.set(tx+k*w,0,tz-row*1.2);o.updateMatrixWorld(true);if(!others.some(b=>b.intersectsBox(new THREE.Box3().setFromObject(o))))return}
   o.position.set(tx,0,tz)}
+/* ---------- words → things: English, Hinglish and Hindi names. "b:" = a built-in model, "c:" = a Smart match kind (made from its picture) ---------- */
+const TXM=[
+ ['b:Cube','','cube|square block|ghan|घन|dabba block'],['b:Sphere','','sphere|gola|गोला|globe'],['b:Cylinder','','cylinder|belan|बेलन'],['b:Cone','','cone|shanku|शंकु'],
+ ['b:Torus','','torus|ring shape|chhalla|छल्ला'],['b:Capsule','','capsule|kapsool|कैप्सूल'],['b:Pyramid','','pyramid|piramid|पिरामिड'],['b:Plane','','plane sheet|floor tile|samtal|समतल'],
+ ['b:House','','house|home|ghar|घर|makaan|makan|मकान|building|imarat|इमारत|hut|jhopdi|झोपड़ी'],['b:Robot','','robot|robo|रोबोट'],['b:Snowman','','snowman|barf ka aadmi|बर्फ का आदमी'],
+ ['b:Sword','','sword|talwar|तलवार'],['b:Gem','','gem|diamond|heera|hira|हीरा|ratna|रत्न|jewel'],['b:Coin','','coin|sikka|सिक्का|paisa|पैसा'],['b:Rock','','rock|stone|pathar|patthar|पत्थर|chattan|चट्टान'],
+ ['c:box','📦','box|carton|dabba|डब्बा|डिब्बा|peti|पेटी'],['c:pipe','🧪','pipe|tube|nali|नली|paip|पाइप'],['c:ball','⚽','ball|football|gend|गेंद|bol|बॉल|cricket ball|basketball|tennis ball'],
+ ['c:can','🥫','tin can|soda can|can|dibba|tin|टिन'],['c:donut','🍩','donut|doughnut|tyre|tire|taayar|टायर'],['c:brick','🧱','brick|eet|eent|ईंट'],
+ ['c:bottle','🍾','bottle|botal|बोतल|water bottle'],['c:cup','☕','cup|mug|kap|कप|pyala|प्याला|chai|tea'],['c:glass','🥛','glass|gilas|गिलास|tumbler'],['c:vase','🏺','vase|guldaan|गुलदान|surahi|सुराही'],
+ ['c:bowl','🥣','bowl|katori|कटोरी|kattora|कटोरा'],['c:plate','🍽️','plate|thali|थाली|plet|प्लेट'],['c:pot','🍲','pot|cooking pot|bartan|बर्तन|handi|हांडी|patila|पतीला|cooker|kadhai|कढ़ाई'],
+ ['c:bucket','🪣','bucket|balti|बाल्टी'],['c:jar','🫙','jar|martaban|मर्तबान|barni|बरनी'],['c:teapot','🫖','teapot|kettle|ketli|केतली'],['c:candle','🕯️','candle|mombatti|मोमबत्ती|diya|दीया|दिया'],
+ ['c:flowerpot','🪴','flower pot|plant pot|gamla|गमला|plant|paudha|पौधा'],['c:trophy','🏆','trophy|cup trophy|trofi|ट्रॉफी|inaam|इनाम'],
+ ['c:phone','📱','phone|mobile|smartphone|फ़ोन|फोन|मोबाइल'],['c:tablet','📲','tablet|ipad|टैबलेट'],['c:laptop','💻','laptop|computer|लैपटॉप|कंप्यूटर'],['c:tv','📺','tv|television|टीवी|doordarshan'],
+ ['c:monitor','🖥️','monitor|screen|स्क्रीन|मॉनिटर'],['c:keyboard','⌨️','keyboard|कीबोर्ड'],['c:mouse','🖱️','computer mouse|mouse|माउस'],['c:remote','🎛️','remote|rimot|रिमोट'],
+ ['c:speaker','🔊','speaker|spikar|स्पीकर|loudspeaker'],['c:headphones','🎧','headphones|headphone|earphone|हेडफोन'],['c:camera','📷','camera|kaimra|कैमरा'],['c:gamepad','🎮','gamepad|joystick|controller|game controller'],
+ ['c:radio','📻','radio|रेडियो'],['c:microwave','📦','microwave|oven|ओवन|माइक्रोवेव'],['c:fridge','🧊','fridge|refrigerator|फ्रिज'],['c:washer','🫧','washing machine|washer|वाशिंग मशीन'],
+ ['c:ac','❄️','ac|air conditioner|एसी'],['c:printer','🖨️','printer|प्रिंटर'],['c:powerbank','🔋','power bank|powerbank|battery|बैटरी'],['c:switchboard','🔌','switch board|switchboard|switch|socket|स्विच|बोर्ड'],
+ ['c:extboard','🔌','extension board|extension|power strip|एक्सटेंशन'],['c:router','📶','router|wifi|wi-fi|राउटर|वाईफाई'],['c:clock','🕰️','clock|ghadi|ghari|घड़ी|wall clock|deewar ghadi'],
+ ['c:alarm','⏰','alarm clock|alarm|अलार्म'],['c:watch','⌚','watch|wristwatch|kalai ghadi|कलाई घड़ी'],['c:fan','🌀','table fan|fan|pankha|पंखा'],['c:ceilingfan','💨','ceiling fan|chhat ka pankha|छत का पंखा'],
+ ['c:lamp','💡','lamp|table lamp|lamp|लैंप|batti'],['c:bulb','💡','bulb|light bulb|balb|बल्ब'],['c:chair','🪑','chair|kursi|कुर्सी'],['c:table','🟫','table|mez|mej|मेज़|मेज|tebal|टेबल'],
+ ['c:desk','🗄️','desk|study table|डेस्क'],['c:stool','🪑','stool|स्टूल|peedha|पीढ़ा'],['c:bench','🪑','bench|बेंच'],['c:sofa','🛋️','sofa|couch|सोफा|सोफ़ा'],['c:bed','🛏️','bed|palang|पलंग|khaat|खाट|charpai|चारपाई|bistar|बिस्तर'],
+ ['c:wardrobe','🚪','wardrobe|almirah|almari|अलमारी|cupboard'],['c:shelf','📚','shelf|bookshelf|rack|रैक'],['c:door','🚪','door|darwaza|darwaja|दरवाज़ा|दरवाजा|gate'],['c:window','🪟','window|khidki|खिड़की'],
+ ['c:frame','🖼️','photo frame|frame|picture|tasveer|तस्वीर|फ्रेम'],['c:mirror','🪞','mirror|sheesha|aaina|आईना|शीशा'],['c:book','📕','book|kitab|kitaab|किताब|pustak|पुस्तक|copy|notebook'],
+ ['c:pen','🖊️','pen|pencil|kalam|क़लम|कलम|पेन|पेंसिल'],['c:bag','🎒','bag|school bag|backpack|bag|बैग|basta|बस्ता|jhola|थैला'],['c:suitcase','🧳','suitcase|attachi|अटैची|luggage'],
+ ['c:umbrella','☂️','umbrella|chhata|chhaata|छाता'],['c:shoe','👟','shoe|shoes|joota|juta|जूता|chappal|चप्पल|sandal'],['c:cap','🧢','cap|hat|topi|टोपी'],['c:scissors','✂️','scissors|kainchi|कैंची'],
+ ['c:key','🔑','key|chabi|chaabi|चाबी'],['c:toothbrush','🪥','toothbrush|brush|ब्रश'],['c:pillow','🛌','pillow|takiya|तकिया'],['c:basket','🧺','basket|tokri|टोकरी'],['c:guitar','🎸','guitar|गिटार|sitar|सितार'],
+ ['c:teddy','🧸','teddy|teddy bear|toy|khilona|खिलौना|टेडी'],['c:toycar','🚗','toy car|khilona gadi'],['c:helmet','⛑️','helmet|हेलमेट'],
+ ['c:apple','🍎','apple|seb|सेब'],['c:orange','🍊','orange|santra|santara|संतरा|narangi'],['c:banana','🍌','banana|kela|केला'],['c:pizza','🍕','pizza|पिज़्ज़ा|पिज्जा'],['c:cake','🎂','cake|केक'],
+ ['c:tree','🌳','tree|ped|per|पेड़|पेड|vriksh|वृक्ष'],['c:bicycle','🚲','bicycle|cycle|saikil|साइकिल|साइकल'],['c:motorbike','🏍️','bike|motorbike|motorcycle|scooter|scooty|बाइक|मोटरसाइकिल|स्कूटर'],
+ ['c:car','🚘','car|gaadi|gadi|गाड़ी|गाडी|कार|motor car'],['c:bus','🚌','bus|बस'],['c:truck','🚚','truck|lorry|ट्रक'],['c:airplane','✈️','airplane|aeroplane|plane|jahaz|jahaj|हवाई जहाज़|जहाज|विमान'],
+ ['c:boat','🚤','boat|nav|naav|नाव|ship|kashti|कश्ती'],['c:cow','🐄','cow|gaay|gay|gai|गाय|bull|bail|बैल|buffalo|bhains|भैंस'],['c:dog','🐕','dog|kutta|kutte|कुत्ता|puppy|pilla'],['c:cat','🐈','cat|billi|बिल्ली|kitten'],
+ ['c:horse','🐎','horse|ghoda|ghora|घोड़ा|घोडा'],['c:goat','🐐','goat|bakri|bakra|बकरी|बकरा|sheep|bhed|भेड़'],['c:elephant','🐘','elephant|haathi|hathi|हाथी'],['c:pig','🐖','pig|suar|सूअर'],
+ ['c:lion','🦁','lion|sher|शेर|tiger|baagh|bagh|बाघ'],['c:deer','🦌','deer|hiran|हिरण|हिरन'],['c:rabbit','🐇','rabbit|bunny|khargosh|खरगोश'],['c:bird','🐦','bird|chidiya|चिड़िया|pakshi|पक्षी|parrot|tota|तोता|pigeon|kabootar|कबूतर|crow|kauwa|कौवा'],
+ ['c:hen','🐔','hen|chicken|murgi|मुर्गी|murga|मुर्गा'],['c:duck','🦆','duck|batakh|बतख|बत्तख'],['c:fish','🐟','fish|machhli|machli|मछली'],['c:turtle','🐢','turtle|tortoise|kachhua|कछुआ'],
+ ['c:person','🧍','person|man|woman|boy|girl|human|aadmi|आदमी|aurat|औरत|ladka|लड़का|ladki|लड़की|insaan|इंसान|manushya|मनुष्य|people|log'],['c:statue','🗿','statue|murti|मूर्ति|idol'],
+ ['e:','⭐','star|tara|taara|तारा|सितारा'],['e:','❤️','heart|dil|दिल'],['e:','☀️','sun|suraj|sooraj|सूरज'],['e:','🌙','moon|chand|chaand|चाँद|चांद'],['e:','🌸','flower|phool|फूल|rose|gulab|गुलाब'],
+ ['e:','🍉','watermelon|tarbooz|तरबूज'],['e:','🥭','mango|aam|आम'],['e:','🍇','grapes|angoor|अंगूर'],['e:','🍓','strawberry'],['e:','🥕','carrot|gajar|गाजर'],['e:','🍅','tomato|tamatar|टमाटर'],
+ ['e:','🍔','burger|बर्गर'],['e:','🍦','ice cream|icecream|आइसक्रीम'],['e:','🎈','balloon|gubbara|गुब्बारा'],['e:','🎁','gift|tohfa|तोहफ़ा|उपहार|present'],['e:','👑','crown|taj|ताज|mukut|मुकुट'],
+ ['e:','🦋','butterfly|titli|तितली'],['e:','🐍','snake|saanp|saap|साँप|सांप'],['e:','🐒','monkey|bandar|बंदर'],['e:','🐻','bear|bhalu|भालू'],['e:','🦒','giraffe|जिराफ़'],['e:','🐼','panda|पांडा'],
+ ['e:','🦖','dinosaur|dino|डायनासोर'],['e:','🐉','dragon|ड्रैगन'],['e:','🚀','rocket|raket|रॉकेट'],['e:','🚁','helicopter|हेलीकॉप्टर'],['e:','🚂','train|rail|रेल|ट्रेन'],['e:','⚓','anchor|langar|लंगर'],
+ ['e:','🔔','bell|ghanti|घंटी'],['e:','⚽','soccer'],['e:','🏏','cricket bat|bat|बल्ला'],['e:','🪁','kite|patang|पतंग'],['e:','🥁','drum|dhol|ढोल'],['e:','🎺','trumpet|बिगुल'],['e:','💎','crystal'],
+ ['e:','☁️','cloud|badal|बादल'],['e:','⛰️','mountain|pahad|पहाड़|parvat|पर्वत'],['e:','🌵','cactus|कैक्टस'],['e:','🍄','mushroom|कुकुरमुत्ता'],['e:','🦉','owl|ullu|उल्लू'],['e:','🦚','peacock|mor|मोर'],
+ ['e:','🐪','camel|oont|ऊँट|ऊंट'],['e:','🦓','zebra|ज़ेबरा'],['e:','🦈','shark|शार्क'],['e:','🐬','dolphin|डॉल्फ़िन'],['e:','🐸','frog|medhak|मेंढक'],['e:','🕷️','spider|makdi|मकड़ी'],
+ ['e:','👻','ghost|bhoot|भूत'],['e:','🤖','android'],['e:','🛸','ufo|spaceship'],['e:','🏠','hut house'],['e:','🕌','mosque|masjid|मस्जिद'],['e:','🛕','temple|mandir|मंदिर'],['e:','⛪','church|girja|गिरजा']];
+const txmNorm=s=>s.toLowerCase().normalize('NFC').replace(/[।.,!?'"“”‘’()]/g,' ').replace(/\s+/g,' ').trim();
+/* find the thing a word names: longest matching name wins, so "ceiling fan" beats "fan" */
+function txmFind(text){const t=' '+txmNorm(text)+' ';let best=null;
+  for(const [k,emo,names] of TXM)for(const n of names.split('|')){const w=txmNorm(n);if(w&&t.includes(' '+w+' ')&&(!best||w.length>best.w.length))best={k,emo,w}}
+  return best}
+
+$('#tx-mode').onclick=e=>{const b=e.target.closest('[data-tm]');if(!b)return;$$('#tx-mode [data-tm]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)})};
+function txmPic(emo){/* a clean picture of the thing, drawn by the phone's emoji font, and exactly where it is */
+  const N=600,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,N,N);
+  const font='430px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';g.font=font;g.textAlign='center';g.textBaseline='middle';g.fillText(emo,N/2,N/2+20);
+  const a=document.createElement('canvas');a.width=a.height=N;const ga=a.getContext('2d',{willReadFrequently:true});ga.font=font;ga.textAlign='center';ga.textBaseline='middle';ga.fillText(emo,N/2,N/2+20);
+  return{c,a}}
+function txmThing(str){const f=txmFind(str);if(!f)return false;
+  if(f.k.startsWith('b:')){const o=addObject(f.k.slice(2));if(o&&typeof focusOn==='function')focusOn(o);toast(`Made a ${f.k.slice(2).toLowerCase()} from "${str}"`);return true}
+  const cat=f.k.startsWith('c:')?f.k.slice(2):null,{c,a}=txmPic(f.emo);
+  p3.hidden=false;p3Reset();p3Add(c);const s=P3.shots[P3.shots.length-1];if(!s)return false;
+  const sm=document.createElement('canvas');sm.width=s.W;sm.height=s.H;const g=sm.getContext('2d',{willReadFrequently:true});g.drawImage(a,0,0,s.W,s.H);
+  const d=g.getImageData(0,0,s.W,s.H).data,m=new Uint8Array(s.W*s.H);let n=0;for(let i=0;i<m.length;i++)if(d[i*4+3]>60){m[i]=1;n++}
+  if(n<50){p3Close();return false}
+  s.mask=m;s.cmask=m.slice();s.touched=true;s.fromText=str;s.view='front';
+  SM.cat=cat;SM.user=!!cat;SM.hman=false;p3Shots();p3Show();$('#p3-next').click();
+  if(!cat){P3.userKind=true;p3Kind('puffy');p3PrevSoon(0)}
+  toast(`✨ "${str}" → ${f.emo} Here is your model. Press ✓ Use this model.`);return true}
 $('#tx-form').onsubmit=e=>{e.preventDefault();const inp=$('#tx-in'),str=inp.value.replace(/\s+/g,' ').trim();if(!str){toast('Type a word first, in any language');inp.focus();return}
+  if($('#tx-mode .on')?.dataset.tm==='thing'){let ok=false;try{ok=txmThing(str)}catch(err){console.error(err)}if(ok){inp.value='';inp.blur();return}
+    toast(`I don't know "${str}" yet, so here it is as 3D letters. Try: ball, gaay, ghar, kursi, car, ped, star…`)}
   let o=null;try{o=text3D(str,$('#tx-col').value)}catch(err){console.error(err)}
   if(!o){toast('This phone has no font for that writing. Try other letters.');return}
   o.name=uniqueName(str.length>18?str.slice(0,18)+'…':str);root.add(o);txSpot(o);toFloor(o);select(o);commit();if(typeof focusOn==='function')focusOn(o);inp.value='';inp.blur();toast(`Made "${str}" in 3D. Move, turn or paint it like any model.`)};
@@ -5234,7 +5372,7 @@ function libPut(r){LIB.map.set(r.id,r);
   if(LIB.db)LIB.last=new Promise(res=>{try{const t=LIB.db.transaction('projects','readwrite');t.objectStore('projects').put(r);t.oncomplete=()=>res(true);t.onerror=t.onabort=()=>res(false)}catch{res(false)}});
   else LIB.last=Promise.resolve(libLS());
   return LIB.last}
-function libLS(){try{localStorage.setItem('model-workshop.lib',JSON.stringify([...LIB.map.values()].map(x=>({...x,thumb:undefined}))));return true}catch{return false}}
+function libLS(){try{localStorage.setItem('model-workshop.lib',JSON.stringify([...LIB.map.values()].map(x=>({...x,thumb:undefined,cover:undefined}))));return true}catch{return false}}
 function libDel(id){LIB.map.delete(id);if(LIB.db){try{LIB.db.transaction('projects','readwrite').objectStore('projects').delete(id)}catch{}}else libLS()}
 function libOf(k){return [...LIB.map.values()].filter(r=>r.kind===k).sort((a,b)=>(b.opened||b.updated||0)-(a.opened||a.updated||0))}
 function nextName(k){const base=k==='anim'?'Scene':'Game';let n=libOf(k).length+1;const names=new Set(libOf(k).map(r=>r.name));while(names.has(`${base} ${n}`))n++;return `${base} ${n}`}
@@ -5398,12 +5536,12 @@ function renderProjects(){
     if(r.data&&r.thumbFor!==r.updated){try{r.thumb=thumbOf(r.data)||'';r.thumbFor=r.updated;libPut(r)}catch{}}
     let n=0;try{n=(JSON.parse(r.data).scene.object.children||[]).filter(o=>!(o.userData?.light?.type==='sun')).length}catch{}
     const ic=r.kind==='game'?'<svg width="44" height="44" viewBox="0 0 30 30"><rect x="3" y="9" width="24" height="14" rx="7" fill="#22a06b"/><path d="M9 13v6M6 16h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>':'<svg width="44" height="44" viewBox="0 0 28 28"><path d="M14 3 24 8v12l-10 5-10-5V8z" fill="#2563eb"/><path d="M14 3 24 8 14 13 4 8z" fill="#6ea0ff"/></svg>';
-    return `<div class="pc"><button class="po" data-open="${r.id}"><span class="pth">${r.thumb?`<img src="${r.thumb}" alt="">`:ic}</span><span class="pnm"><b>${esc(r.name)}</b><span>${n} object${n===1?"":"s"} · ${ago(r.updated)}</span></span></button><span class="pk">${r.kind==='game'?'Game':'Animation'}</span><button class="pm" data-pmenu="${r.id}" aria-label="Options for ${esc(r.name)}" aria-haspopup="menu">⋮</button></div>`}).join('');
+    return `<div class="pc"><button class="po" data-open="${r.id}"><span class="pth">${r.cover||r.thumb?`<img src="${r.cover||r.thumb}" alt="">`:ic}</span><span class="pnm"><b>${esc(r.name)}</b><span>${n} object${n===1?"":"s"} · ${ago(r.updated)}</span></span></button><span class="pk">${r.kind==='game'?'Game':'Animation'}</span><button class="pm" data-pmenu="${r.id}" aria-label="Options for ${esc(r.name)}" aria-haspopup="menu">⋮</button></div>`}).join('');
 }
 $('#plist').addEventListener('click',e=>{
   const o=e.target.closest('[data-open]');if(o){const r=LIB.map.get(o.dataset.open);if(r)location.hash=(r.kind==='anim'?'studio/':'game/')+r.id;return}
   const m=e.target.closest('[data-pmenu]');if(m){const r=LIB.map.get(m.dataset.pmenu),b=m.getBoundingClientRect();if(!r)return;
-    pmenu.dataset.id=r.id;pmenu.innerHTML=`<div class="ch">${esc(r.name)}</div><button class="ci" data-pa="open" role="menuitem">Open</button><button class="ci" data-pa="rename" role="menuitem">Rename</button><button class="ci" data-pa="dup" role="menuitem">Make a copy</button><div class="cs"></div><button class="ci danger" data-pa="del" role="menuitem">Delete</button>`;
+    pmenu.dataset.id=r.id;pmenu.innerHTML=`<div class="ch">${esc(r.name)}</div><button class="ci" data-pa="open" role="menuitem">Open</button><button class="ci" data-pa="rename" role="menuitem">Rename</button><button class="ci" data-pa="pic" role="menuitem">${r.cover?'Change photo':'Add a photo'}</button>${r.cover?'<button class="ci" data-pa="nopic" role="menuitem">Remove photo</button>':''}<button class="ci" data-pa="dup" role="menuitem">Make a copy</button><div class="cs"></div><button class="ci danger" data-pa="del" role="menuitem">Delete</button>`;
     pmenu.hidden=false;const w=pmenu.offsetWidth,h=pmenu.offsetHeight;pmenu.style.left=Math.max(8,Math.min(b.right-w,innerWidth-w-8))+'px';pmenu.style.top=(b.bottom+h+8>innerHeight?b.top-h-4:b.bottom+4)+'px';pmenu.querySelector('.ci').focus()}
 });
 pmenu.addEventListener('click',e=>{
@@ -5412,6 +5550,8 @@ pmenu.addEventListener('click',e=>{
   if(act==='open'){pmenu.hidden=true;location.hash=(r.kind==='anim'?'studio/':'game/')+r.id}
   else if(act==='rename'){pmenu.innerHTML=`<div class="ch">Rename</div><input class="in" id="pm-name" maxlength="60" style="margin:4px 6px 8px;width:auto"><button class="ci" data-pa="rename-ok">Save name</button>`;const i=$('#pm-name');i.value=r.name;i.focus();i.select();i.onkeydown=ev=>{if(ev.key==='Enter')pmenu.querySelector('[data-pa=rename-ok]').click()}}
   else if(act==='rename-ok'){const v=$('#pm-name').value.trim();if(v){r.name=v;r.autoName=false;libPut(r);syncDocUI()}pmenu.hidden=true;renderProjects()}
+  else if(act==='pic'){pmenu.hidden=true;const fi=$('#pm-file');fi.onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)picData(f,d=>{r.cover=d;libPut(r);renderProjects();toast('Photo added')})};fi.click()}
+  else if(act==='nopic'){delete r.cover;libPut(r);pmenu.hidden=true;renderProjects();toast('Photo removed')}
   else if(act==='dup'){const c={...r,id:newId(),name:r.name+' copy',created:Date.now(),updated:Date.now(),opened:0};libPut(c);pmenu.hidden=true;renderProjects();toast('Made a copy')}
   else if(act==='del'){a.dataset.pa='del-ok';a.textContent='Tap again to delete for good'}
   else if(act==='del-ok'){libDel(r.id);for(const k of ['anim','game'])if(DOCS[k].pid===r.id){DOCS[k].loaded=false;DOCS[k].pid=null}pmenu.hidden=true;renderProjects();toast(`Deleted ${r.name}`)}
