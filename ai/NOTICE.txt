@@ -10,3 +10,22 @@ depth.0.wasm + depth.1.wasm
 ort.wasm.min.mjs, ort-wasm-simd-threaded.mjs, ort-wasm-simd-threaded.wasm
   ONNX Runtime Web 1.20.1, Copyright (c) Microsoft Corporation. License: MIT.
   https://github.com/microsoft/onnxruntime
+
+clip.0.wasm + clip.1.wasm + clip.2.wasm
+  Three parts of one ONNX model file (join them in order): the image half of a CLIP model that tells
+  what a photo shows, used by "Smart match".
+  TinyCLIP ViT-40M/32 (Text 19M, LAION-400M), Copyright (c) Microsoft Corporation. License: MIT.
+  https://github.com/microsoft/Cream/tree/main/TinyCLIP
+  Changed for this app: the image encoder rebuilt as ONNX, weights quantized (4-bit and 8-bit), then split
+  in three. The words it compares against (about 100 everyday things) are stored in the page as numbers.
+
+pose.0.wasm
+  One ONNX model file: MediaPipe Pose Landmarker (BlazePose GHUM 3D, full), by Google.
+  License: Apache License 2.0. https://github.com/google-ai-edge/mediapipe
+  Changed for this app: converted from TensorFlow Lite to ONNX, weights stored as 16-bit numbers.
+
+sal.0.wasm
+  One ONNX model file: U²-Net-p (the small U²-Net), which finds the main object in a photo. Used to pick
+  the object in "Photo to 3D". By Xuebin Qin, Zichen Zhang, Chenyang Huang, Masood Dehghan,
+  Osmar R. Zaiane and Martin Jagersand (2020). License: Apache License 2.0. https://github.com/xuebinqin/U-2-Net
+  ONNX export: danielgatis/rembg (MIT), release v0.0.0, u2netp.onnx. Not changed, only renamed.
