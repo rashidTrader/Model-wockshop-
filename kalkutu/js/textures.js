@@ -26,17 +26,17 @@ export function dirtTex(S){const r=rng(21);const f=tileFbm(S,6,5,r),dmp=tileFbm(
 
 export function skinTex(S){const r=rng(31);const w=tileWorley(S,18,r),w2=tileWorley(S,40,r),f=tileFbm(S,4,5,r),m=tileFbm(S,2,4,r),v=tileFbm(S,8,3,r);
  const h=new Float32Array(S*S),cr=new Float32Array(S*S);
- for(let i=0;i<S*S;i++){const c=sstep(0,.12,w.f2[i]-w.f1[i]),c2=sstep(0,.1,w2.f2[i]-w2.f1[i]);cr[i]=1-c;h[i]=c*.5+c2*.25+f[i]*.3}norm01(h);
+ for(let i=0;i<S*S;i++){const c=sstep(0,.12,w.f2[i]-w.f1[i]),c2=sstep(0,.1,w2.f2[i]-w2.f1[i]);cr[i]=(1-c)*sstep(.45,.7,m[i]);const rid=1-Math.abs(v[i]*2-1);h[i]=c*.22+c2*.18+f[i]*.35+rid*rid*.35}norm01(h);
  const col=canvasFrom(S,(i,o)=>{mixc([30,24,22],[74,58,50],h[i]*.8+m[i]*.3,o);const red=sstep(.55,.8,m[i]);o[0]+=red*22;
-  const vein=sstep(.47,.5,v[i])*(1-sstep(.5,.53,v[i]));o[0]=lerp(o[0],70,vein*.4);o[1]=lerp(o[1],22,vein*.4);o[2]=lerp(o[2],24,vein*.4);o[0]*=1-cr[i]*.5;o[1]*=1-cr[i]*.55;o[2]*=1-cr[i]*.55});
+  const vein=sstep(.47,.5,v[i])*(1-sstep(.5,.53,v[i]));o[0]=lerp(o[0],70,vein*.4);o[1]=lerp(o[1],22,vein*.4);o[2]=lerp(o[2],24,vein*.4);o[0]*=1-cr[i]*.3;o[1]*=1-cr[i]*.35;o[2]*=1-cr[i]*.35});
  const em=canvasFrom(S,(i,o)=>{const e=sstep(.75,1,cr[i])*sstep(.5,.8,m[i]);o[0]=e*255;o[1]=e*70;o[2]=e*12});
  const ro=canvasFrom(S,(i,o)=>{o[0]=o[1]=o[2]=(.55+h[i]*.3)*255});
  const s=set(col,h,S,5,ro);s.emissiveMap=T(em,true);return s}
 
 export function hornTex(S){const r=rng(41);const f=tileFbm(S,4,4,r),g=tileFbm(S,16,3,r);const h=new Float32Array(S*S);
- for(let i=0;i<S*S;i++){const x=(i%S)/S;h[i]=(Math.sin(x*Math.PI*2*38+f[i]*4)*.5+.5)*.6+g[i]*.4}norm01(h);
- const col=canvasFrom(S,(i,o)=>{const x=(i%S)/S;mixc([150,128,96],[22,18,15],sstep(.25,1,x),o);const k=.7+h[i]*.35;o[0]*=k;o[1]*=k;o[2]*=k});
- const ro=canvasFrom(S,(i,o)=>{o[0]=o[1]=o[2]=(.45+h[i]*.35)*255});return set(col,h,S,6,ro)}
+ for(let i=0;i<S*S;i++){const x=(i%S)/S;h[i]=(Math.sin(x*Math.PI*2*38+f[i]*4)*.5+.5)*.28+g[i]*.42+f[i]*.3}norm01(h);
+ const col=canvasFrom(S,(i,o)=>{const x=(i%S)/S;mixc([150,128,96],[22,18,15],sstep(.25,1,x),o);const k=.82+h[i]*.22;o[0]*=k;o[1]*=k;o[2]*=k});
+ const ro=canvasFrom(S,(i,o)=>{o[0]=o[1]=o[2]=(.45+h[i]*.35)*255});return set(col,h,S,3,ro)}
 
 export function wingTex(S){const r=rng(51);const f=tileFbm(S,4,5,r),w=tileWorley(S,9,r);const h=new Float32Array(S*S);
  for(let i=0;i<S*S;i++){const vein=1-sstep(0,.05,w.f2[i]-w.f1[i]);h[i]=vein*.6+f[i]*.4}
