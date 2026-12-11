@@ -33,6 +33,7 @@ h1{font:800 clamp(40px,8vw,84px)/1 Cinzel,'Tiro Devanagari Hindi',serif;margin:0
 #home .sub{margin-bottom:22px}
 #hNote{font-size:13px;color:#8a7f70;margin-top:14px;max-width:340px}
 /* story */
+#story.card{background:rgba(0,0,0,.9);justify-content:center}
 #story{justify-content:flex-end;padding-bottom:max(9vh,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(0,0,0,.85),transparent 45%)}
 #sTitle{font:600 15px Cinzel,'Noto Sans Devanagari',serif;color:#c98a52;margin-bottom:8px;min-height:20px}
 #sText{font:400 clamp(18px,2.6vw,26px)/1.45 'Tiro Devanagari Hindi',Georgia,serif;max-width:780px;color:#f1e7d6;text-shadow:0 2px 8px #000;min-height:3em}
@@ -101,6 +102,19 @@ body.touch #inv{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-w
 #wheel{position:fixed;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(7px) brightness(.62);backdrop-filter:blur(7px) brightness(.62);background:radial-gradient(circle,rgba(0,0,0,.05) 20%,rgba(0,0,0,.55) 75%);touch-action:none}
 #wRing{position:relative;width:min(62vh,360px);height:min(62vh,360px);border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,0) 38%,rgba(30,24,20,.72) 39%,rgba(30,24,20,.72) 69%,rgba(0,0,0,0) 70%);border:2px solid rgba(255,255,255,.12);transition:transform .25s cubic-bezier(.2,.8,.3,1);margin-top:-40px}
 #wRing.drag{transition:none}
+#pro{position:fixed;inset:0;z-index:7;pointer-events:none}
+#proObj{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));max-width:min(52vw,440px);font-size:14px;color:#e8dcc6;text-shadow:0 1px 4px #000;padding:8px 12px;background:rgba(0,0,0,.35);border-left:2px solid #c98a52}
+#proPrompt{position:absolute;bottom:90px;left:0;right:0;text-align:center;font-size:16px;color:#f3e6cf;text-shadow:0 0 6px #000}.touch #proPrompt{display:none}
+#sub{position:fixed;z-index:22;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,86vw);padding:10px 16px;background:rgba(0,0,0,.62);border-radius:6px;text-align:center;font:500 clamp(16px,2.3vw,21px)/1.4 'Tiro Devanagari Hindi',Georgia,serif;color:#f4ead8;pointer-events:none}
+#sub b{display:block;font:700 12px Inter,'Noto Sans Devanagari',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.touch #sub{bottom:auto;top:max(64px,env(safe-area-inset-top))}
+body.pro #bTorch,body.pro #bCrouch{display:none}
+#dragShade{position:fixed;inset:0;z-index:28;background:rgba(128,128,128,.4);pointer-events:none}
+#dropZone{position:fixed;left:0;right:0;bottom:0;height:calc(84px + env(safe-area-inset-bottom));z-index:29;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,env(safe-area-inset-left));background:rgba(255,255,255,.82);color:#1a1a1a;font:800 15px Inter,'Noto Sans Devanagari',sans-serif;letter-spacing:.04em;pointer-events:auto;transition:background .15s}
+#dropZone.on{background:#fff;box-shadow:0 0 30px #fff}#dropZone.on span{color:#b3261e}
+#dragGhost{position:fixed;left:0;top:0;width:70px;height:70px;margin:-35px;z-index:60;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.7));transform-origin:center}
+.slot,.wslot{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.slot.hov,.wslot.hov{outline:3px dashed #fff;outline-offset:-3px}.dragSrc{opacity:.35}
 .wslot{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px;padding:7px;background:rgba(60,60,60,.6);border:2px solid rgba(0,0,0,.7);box-shadow:inset 2px 2px 0 rgba(255,255,255,.12),inset -2px -2px 0 rgba(0,0,0,.35);border-radius:0;transition:transform .25s}
 .wslot.top{background:rgba(150,110,70,.6);outline:3px solid #f2f2f2;outline-offset:-1px}
 #wSel{position:absolute;left:50%;top:calc(50% - 40px - min(31vh,180px) - 12px);margin-left:-8px;border:8px solid transparent;border-top-color:#f2f2f2;pointer-events:none}
@@ -129,6 +143,8 @@ body.touch #inv{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-w
  <p id="hNote"></p>
 </div>
 
+<div id="pro" class="hide"><div id="proObj"></div><div id="proPrompt"></div></div>
+<div id="sub" class="hide"><b id="subN"></b><span id="subT"></span></div>
 <div class="ov hide" id="story"><div id="sTitle"></div><div id="sText"></div></div>
 <button id="bSkip" class="hide"></button>
 
@@ -144,6 +160,7 @@ body.touch #inv{flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-w
  <div id="prompt"></div><div id="ch"></div><div id="stam"><i></i></div>
 </div>
 <div id="hotWrap" class="hide"><div id="hotName"></div><div id="hot"><button class="slot" data-i="0"></button><button class="slot" data-i="1"></button><button class="slot" data-i="2"></button><button class="slot pack hide" id="packBtn"></button></div></div>
+<div id="dragShade" class="hide"></div><div id="dropZone" class="hide"><span></span><span></span></div><img id="dragGhost" class="hide" alt="">
 <div id="wheel" class="hide"><div id="wRing"><button class="wslot" data-i="0"></button><button class="wslot" data-i="1"></button><button class="wslot" data-i="2"></button><button class="wslot" data-i="3"></button><img id="wBig" alt=""></div><div id="wSel"></div>
  <div id="wC"><div id="wName"></div><div id="wBtns"><button class="wb" id="wUse"></button><button class="wb" id="wHand"></button><button class="wb" id="wDrop"></button></div><div id="wLoad"></div></div><div id="wHint"></div></div>
 <div id="touch" class="hide">

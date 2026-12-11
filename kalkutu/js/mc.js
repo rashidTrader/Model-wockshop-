@@ -16,7 +16,7 @@ export function polygonize(f,min,max,V){
    const ax=i+A[0],ay=j+A[1],az=k+A[2],bx=i+B[0],by=j+B[1],bz=k+B[2];
    vl[e*3]=min[0]+(ax+(bx-ax)*mu)*V;vl[e*3+1]=min[1]+(ay+(by-ay)*mu)*V;vl[e*3+2]=min[2]+(az+(bz-az)*mu)*V;
    let nx=0,ny=0,nz=0;for(const[w,x,y,z]of[[1-mu,ax,ay,az],[mu,bx,by,bz]]){nx-=w*g(x,y,z,0);ny-=w*g(x,y,z,1);nz-=w*g(x,y,z,2)}
-   const L=Math.hypot(nx,ny,nz)||1;nl[e*3]=nx/L;nl[e*3+1]=ny/L;nl[e*3+2]=nz/L}
+   const L0=Math.hypot(nx,ny,nz),L=L0>1e-9?L0:1;nl[e*3]=nx/L;nl[e*3+1]=L0>1e-9?ny/L:1;nl[e*3+2]=nz/L}
   const tb=ci*16;for(let t=0;triTable[tb+t]!==-1;t+=3){const e0=triTable[tb+t],e1=triTable[tb+t+1],e2=triTable[tb+t+2];
    const ux=vl[e1*3]-vl[e0*3],uy=vl[e1*3+1]-vl[e0*3+1],uz=vl[e1*3+2]-vl[e0*3+2],wx=vl[e2*3]-vl[e0*3],wy=vl[e2*3+1]-vl[e0*3+1],wz=vl[e2*3+2]-vl[e0*3+2];
    const cx=uy*wz-uz*wy,cy=uz*wx-ux*wz,cz=ux*wy-uy*wx,s=cx*(nl[e0*3]+nl[e1*3]+nl[e2*3])+cy*(nl[e0*3+1]+nl[e1*3+1]+nl[e2*3+1])+cz*(nl[e0*3+2]+nl[e1*3+2]+nl[e2*3+2]);

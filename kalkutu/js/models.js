@@ -18,9 +18,10 @@ export function setLook(root,mode){root.traverse(o=>{if(!o.isMesh||!o.material)r
 const grp=(p,x=0,y=0,z=0)=>{const g=new THREE.Group();g.position.set(x,y,z);p&&p.add(g);return g};
 function mesh(geo,mat,parent,x=0,y=0,z=0,rx=0,ry=0,rz=0,shadow=true){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=shadow;m.receiveShadow=true;parent&&parent.add(m);return m}
 
+export function fixN(g){const n=g.attributes.normal;if(!n)return g;for(let i=0;i<n.count;i++){const x=n.getX(i),y=n.getY(i),z=n.getZ(i),L=Math.hypot(x,y,z);if(!(L>1e-6))n.setXYZ(i,0,1,0);else if(Math.abs(L-1)>1e-3)n.setXYZ(i,x/L,y/L,z/L)}n.needsUpdate=true;return g}
 export function smoothN(g){g.computeVertexNormals();const p=g.attributes.position,n=g.attributes.normal,map=new Map();
  for(let i=0;i<p.count;i++){const k=Math.round(p.getX(i)*1e4)+','+Math.round(p.getY(i)*1e4)+','+Math.round(p.getZ(i)*1e4);const e=map.get(k);if(e)e.push(i);else map.set(k,[i])}
- for(const ids of map.values()){if(ids.length<2)continue;let x=0,y=0,z=0;for(const i of ids){x+=n.getX(i);y+=n.getY(i);z+=n.getZ(i)}const L=Math.hypot(x,y,z)||1;for(const i of ids)n.setXYZ(i,x/L,y/L,z/L)}return g}
+ for(const ids of map.values()){if(ids.length<2)continue;let x=0,y=0,z=0;for(const i of ids){x+=n.getX(i);y+=n.getY(i);z+=n.getZ(i)}const L=Math.hypot(x,y,z)||1;for(const i of ids)n.setXYZ(i,x/L,y/L,z/L)}return fixN(g)}
 // deformed sphere
 export function blob(sx,sy,sz,fn,ws=28,hs=20){const g=new THREE.SphereGeometry(1,ws,hs),p=g.attributes.position,v=new V3();
  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const u=v.clone();if(fn)fn(v,u);p.setXYZ(i,v.x*sx,v.y*sy,v.z*sz)}return smoothN(g)}
@@ -114,7 +115,7 @@ function membrane(W,hips){const rt=W.rt,pos=W.mem.geometry.attributes.position;r
  for(let pnl=0;pnl<4;pnl++){for(let r=0;r<5;r++){const t=r/4;let A,B;
    if(pnl<3){A=_a.copy(wr).lerp(tips[pnl],t);B=_b.copy(wr).lerp(tips[pnl+1],t)}else{A=_a.copy(wr).lerp(tips[3],t);B=_b.copy(el).lerp(hp,t)}
    for(let c=0;c<3;c++){const p=_c.copy(A).lerp(B,c/2);if(r===4&&c===1)p.lerp(pnl<3?wr:el,.28);put(p)}}}
- put(sh);put(el);put(hp);pos.needsUpdate=true;W.mem.geometry.computeVertexNormals();W.mem.geometry.computeBoundingSphere()}
+ put(sh);put(el);put(hp);pos.needsUpdate=true;W.mem.geometry.computeVertexNormals();fixN(W.mem.geometry);W.mem.geometry.computeBoundingSphere()}
 
 // pose: blend of base pose + jerky twitches. mode: sit | walk | run | fly | scare | stun | idle
 export function poseKalkutu(R,mode,t,o={}){

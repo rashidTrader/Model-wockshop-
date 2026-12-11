@@ -87,8 +87,8 @@ export async function buildCave(progress){
     for(let e=0;e<12;e++){if(!(em&(1<<e)))continue;const[a,b]=ED[e],A=CO[a],B=CO[b],va=val[a],vb=val[b],mu=va/(va-vb);
      const ax=i+A[0],ay=j+A[1],az=k+A[2],bx=i+B[0],by=j+B[1],bz=k+B[2];
      vl[e*3]=O[0]+(ax+(bx-ax)*mu)*V;vl[e*3+1]=O[1]+(ay+(by-ay)*mu)*V;vl[e*3+2]=O[2]+(az+(bz-az)*mu)*V;
-     const nx=-(gx(ax,ay,az)*(1-mu)+gx(bx,by,bz)*mu),ny=-(gy(ax,ay,az)*(1-mu)+gy(bx,by,bz)*mu),nz=-(gz(ax,ay,az)*(1-mu)+gz(bx,by,bz)*mu),L=Math.hypot(nx,ny,nz)||1;
-     nl[e*3]=nx/L;nl[e*3+1]=ny/L;nl[e*3+2]=nz/L}
+     const nx=-(gx(ax,ay,az)*(1-mu)+gx(bx,by,bz)*mu),ny=-(gy(ax,ay,az)*(1-mu)+gy(bx,by,bz)*mu),nz=-(gz(ax,ay,az)*(1-mu)+gz(bx,by,bz)*mu),L0=Math.hypot(nx,ny,nz),L=L0>1e-9?L0:1;
+     nl[e*3]=nx/L;nl[e*3+1]=L0>1e-9?ny/L:1;nl[e*3+2]=nz/L}
     const tb=ci2*16;for(let t=0;triTable[tb+t]!==-1;t+=3){const e0=triTable[tb+t],e1=triTable[tb+t+1],e2=triTable[tb+t+2];
      // fix winding so the face points into the air
      const ux=vl[e1*3]-vl[e0*3],uy=vl[e1*3+1]-vl[e0*3+1],uz=vl[e1*3+2]-vl[e0*3+2],wx=vl[e2*3]-vl[e0*3],wy=vl[e2*3+1]-vl[e0*3+1],wz=vl[e2*3+2]-vl[e0*3+2];
@@ -117,13 +117,13 @@ export function caveMaterial(rock,dirt){
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
 uniform sampler2D tRC,tRN,tRR,tDC,tDN,tDR;varying vec3 vWP;varying vec3 vWN;
 vec3 tri(sampler2D t,vec3 p,vec3 w){return texture2D(t,p.zy).rgb*w.x+texture2D(t,p.xz).rgb*w.y+texture2D(t,p.xy).rgb*w.z;}`)
-   .replace('#include <map_fragment>',`vec3 wn=normalize(vWN);vec3 bw=pow(abs(wn),vec3(5.));bw/=(bw.x+bw.y+bw.z);vec3 P=vWP*.24;
+   .replace('#include <map_fragment>',`vec3 wn=normalize(vWN+vec3(0.,1e-4,0.));vec3 bw=pow(abs(wn),vec3(5.))+1e-4;bw/=(bw.x+bw.y+bw.z);vec3 P=vWP*.24;
 float top=smoothstep(.5,.85,wn.y);vec3 rc=tri(tRC,P,bw);vec3 dc=texture2D(tDC,vWP.xz*.42).rgb;diffuseColor.rgb*=mix(rc,dc,top);`)
    .replace('#include <roughnessmap_fragment>',`float roughnessFactor=roughness*mix(tri(tRR,P,bw).g,texture2D(tDR,vWP.xz*.42).g,top);`)
    .replace('#include <normal_fragment_maps>',`{vec3 tX=texture2D(tRN,P.zy).xyz*2.-1.,tY=mix(texture2D(tRN,P.xz).xyz,texture2D(tDN,vWP.xz*.42).xyz,top)*2.-1.,tZ=texture2D(tRN,P.xy).xyz*2.-1.;
 tX.xy*=1.3;tY.xy*=1.3;tZ.xy*=1.3;
 tX=vec3(tX.xy+wn.zy,abs(tX.z)*wn.x);tY=vec3(tY.xy+wn.xz,abs(tY.z)*wn.y);tZ=vec3(tZ.xy+wn.xy,abs(tZ.z)*wn.z);
-vec3 wN=normalize(tX.zyx*bw.x+tY.xzy*bw.y+tZ.xyz*bw.z);normal=normalize((viewMatrix*vec4(wN,0.)).xyz);}`)};
+vec3 wN=normalize(tX.zyx*bw.x+tY.xzy*bw.y+tZ.xyz*bw.z+vec3(0.,1e-4,0.));normal=normalize((viewMatrix*vec4(wN,0.)).xyz);}`)};
  m.customProgramCacheKey=()=>'cave-tri';return m}
 
 // nav graph for the demon
