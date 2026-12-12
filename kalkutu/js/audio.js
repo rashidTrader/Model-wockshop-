@@ -54,4 +54,11 @@ export const S={
  crackle:()=>{for(let k=0;k<4;k++)noise(.02,'highpass',R(1500,4000),1,R(.03,.1),R(-.3,.3),Math.random()*.3)},
  ladder:()=>{tone('triangle',R(700,900),R(600,700),.08,.05);noise(.04,'bandpass',2000,3,.05)},
  hurt:()=>{noise(.3,'lowpass',500,1,.4);tone('sine',140,60,.3,.4)},
+ bird:()=>{const p=R(-1,1),f=R(2200,3800);for(let k=0;k<R(2,5);k++)tone('sine',f*R(.9,1.15),f*R(.7,1.3),R(.05,.12),.035,p,k*R(.09,.16))},
+ wood:(v=.25)=>{tone('triangle',R(180,240),R(90,120),.12,v);noise(.08,'bandpass',R(600,1100),3,v*.6);noise(.05,'highpass',2500,1,v*.3,0,.04)},
+ whoosh:()=>{noise(1.1,'bandpass',500,.7,.35,0,0,.25);noise(.9,'lowpass',260,1,.4,0,.05,.2);for(let k=0;k<8;k++)noise(.03,'highpass',R(2000,4500),1,.08,R(-.4,.4),.3+k*R(.05,.12))},
+ sizzle:(d=3)=>{noise(d,'highpass',3200,.6,.12,0,0,.3);for(let k=0;k<d*10;k++)noise(.02,'highpass',R(2500,6000),1,R(.02,.07),R(-.3,.3),Math.random()*d)},
+ squeak:()=>{tone('sine',2400,3400,.08,.06);tone('sine',2600,1900,.1,.05,0,.1)},
+ rustle:(v=.15)=>{for(let k=0;k<5;k++)noise(R(.05,.12),'bandpass',R(2500,5000),2,v*R(.4,1),R(-.5,.5),k*R(.04,.09))},
+ done:()=>{tone('sine',660,660,.16,.08);tone('sine',880,880,.22,.08,0,.13);tone('sine',1320,1320,.3,.05,0,.26)},
 };
