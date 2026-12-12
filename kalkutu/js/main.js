@@ -817,7 +817,7 @@ function update(dt){
 
 /* ---------- boot ---------- */
 async function boot(){applyLang();resize();const bar=$('loadBar').firstChild,pr=p=>bar.style.width=Math.round(p*100)+'%';
- await new Promise(r=>setTimeout(r,30));MD.initTextures(QUAL==='high'?1024:512);try{const r=await fetch('models/kalkutu.bin');if(r.ok)MD.KM.bin=await r.arrayBuffer()}catch(e){}pr(.12);makeIcons();pr(.15);
+ await new Promise(r=>setTimeout(r,30));MD.initTextures(QUAL==='high'?1024:512);try{const b=atob((await import('../models/kalkutu.js')).default),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);MD.KM.bin=u.buffer}catch(e){console.warn('kalkutu mesh',e)}pr(.12);makeIcons();pr(.15);
  await buildWorld(pr);pr(.97);await new Promise(r=>setTimeout(r,20));
  camera.position.set(-10,12.5,99);renderer.compile(caveScene,camera);
  $('load').classList.add('hide');goHome();pr(1);
