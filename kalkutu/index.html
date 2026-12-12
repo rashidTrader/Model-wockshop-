@@ -79,6 +79,7 @@ h1{font:800 clamp(40px,8vw,84px)/1 Cinzel,'Tiro Devanagari Hindi',serif;margin:0
 #vTop{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));pointer-events:auto;background:linear-gradient(180deg,rgba(0,0,0,.7),transparent)}
 #vName{flex:1;text-align:left;font:600 20px Cinzel,'Tiro Devanagari Hindi',serif}
 .seg{display:flex;border:1px solid rgba(255,255,255,.25);border-radius:20px;overflow:hidden}.seg button{background:none;border:0;padding:8px 14px;min-height:40px}.seg button.on{background:#c0662a;color:#fff}
+#vPoses{position:absolute;right:max(14px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;pointer-events:auto}#vPoses button{min-height:34px;padding:6px 14px;border-radius:17px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2);color:#eee;font:600 13px Inter,'Noto Sans Devanagari',sans-serif}#vPoses button.on{background:#c0612e;border-color:#c0612e}
 #vList{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom));pointer-events:auto;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent)}
 #vList button{flex:none;scroll-snap-align:start;padding:8px 14px;min-height:42px;border-radius:20px;background:rgba(30,26,22,.8);border:1px solid rgba(255,255,255,.15)}#vList button.on{border-color:#e08a4a;background:rgba(110,40,14,.85)}
 .icon{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
@@ -179,6 +180,7 @@ body.pro #bTorch,body.pro #bCrouch{display:none}
 <div class="ov hide" id="viewer">
  <div id="vTop"><button class="icon" id="bVBack" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#eee" d="M15 4l-8 8 8 8 1.5-1.5L10 12l6.5-6.5z"/></svg></button><div id="vName"></div>
   <div class="seg"><button id="vClay"></button><button id="vTex" class="on"></button></div></div>
+ <div id="vPoses" class="hide"></div>
  <div id="vList"></div>
 </div>
 <div class="ov hide" id="rotate"><svg viewBox="0 0 24 24" width="64" height="64"><path fill="#ccc" d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v14h10V5z"/></svg><p class="sub" id="rotT"></p></div>

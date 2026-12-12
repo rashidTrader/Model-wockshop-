@@ -113,19 +113,39 @@ const _a=new V3(),_b=new V3(),_c=new V3(),_w=new V3(),_e=new V3(),_s=new V3(),_h
 /* ===== the player-supplied Kalkutu mesh: coloured from its turntable video, skinned onto the procedural rig ===== */
 export const KM={bin:null};
 const KT=(x,y,z)=>new V3(x*1.28,(y+1)*1.28,(z-.08)*1.28);
-function kmMat(det,wing){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:wing?.55:.72,side:wing?THREE.DoubleSide:THREE.FrontSide,emissive:wing?0x2a0303:0x100302,emissiveIntensity:wing?.6:.4});
- m.onBeforeCompile=s=>{s.uniforms.uDet={value:det};
-  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vRest,vRN;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRest=position;vRN=normal;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uDet;varying vec3 vRest,vRN;')
+function kmMat(det,wing){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:wing?.5:.66,side:wing?THREE.DoubleSide:THREE.FrontSide,emissive:wing?0x1a0202:0x080201,emissiveIntensity:1});
+ m.onBeforeCompile=s=>{s.uniforms.uDet={value:det};s.uniforms.uVein={value:TEX.wing.map};
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float kmask;varying vec3 vRest,vRN;varying float vMask;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRest=position;vRN=normal;vMask=kmask;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+uniform sampler2D uDet,uVein;varying vec3 vRest,vRN;varying float vMask;float kmH=.5;
+vec3 tri(sampler2D t,vec3 p,vec3 bw,float k){return texture2D(t,p.zy*k).rgb*bw.x+texture2D(t,p.xz*k).rgb*bw.y+texture2D(t,p.xy*k).rgb*bw.z;}`)
    .replace('#include <color_fragment>',`#include <color_fragment>
-   {vec3 bw=pow(abs(normalize(vRN+vec3(0.,1e-4,0.)))+1e-3,vec3(4.));bw/=bw.x+bw.y+bw.z;float k=${wing?'1.8':'3.2'};
-    vec3 t=texture2D(uDet,vRest.zy*k).rgb*bw.x+texture2D(uDet,vRest.xz*k).rgb*bw.y+texture2D(uDet,vRest.xy*k).rgb*bw.z;
-    float l=dot(t,vec3(.3,.5,.2));diffuseColor.rgb*=clamp(.2+l*${wing?'1.2':'1.45'},.2,1.2)*${wing?'1.':'.78'};}`)};
+   {vec3 bw=pow(abs(normalize(vRN+vec3(0.,1e-4,0.)))+1e-3,vec3(4.));bw/=bw.x+bw.y+bw.z;
+    ${wing?`vec3 v=tri(uVein,vRest,bw,1.4);float l=dot(v,vec3(.4,.4,.2));kmH=l;
+     diffuseColor.rgb*=mix(vec3(.35,.12,.12),vec3(1.25,.95,.9),smoothstep(.05,.55,l));`
+    :`vec3 a=tri(uDet,vRest,bw,1.25),b=tri(uDet,vRest*1.07+3.1,bw,2.9),c=tri(uDet,vRest+7.3,bw,.45);
+     float l=dot(a,vec3(.3,.5,.2)),f=dot(b,vec3(.3,.5,.2)),big=dot(c,vec3(.3,.5,.2));
+     // horns and claws: smooth keratin with growth rings
+     float ring=.5+.5*sin(length(vRest.xz*vec2(1.,.6))*26.+vRest.y*14.);
+     kmH=mix(l*.75+f*.25,.45+ring*.12,vMask);
+     float cav=smoothstep(.1,.45,l*.75+f*.25);
+     vec3 col=diffuseColor.rgb*mix(vec3(.55,.42,.38),vec3(1.06,1.,.97),cav);  // soft creases between scales
+     col*=mix(.86,1.08,smoothstep(.25,.6,big));                              // larger blotches
+     col=mix(col,col*vec3(1.12,.86,.78),.3*smoothstep(.55,.2,big));          // reddish patches
+     vec3 hornc=diffuseColor.rgb*mix(.78,1.08,ring)*mix(.9,1.05,big);
+     diffuseColor.rgb=mix(col*vec3(.8,.64,.57),hornc,vMask);`}}`)
+   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor*=mix(mix(1.12,.7,smoothstep(.2,.7,kmH)),.55,vMask);')
+   .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+   {vec2 dH=vec2(dFdx(kmH),dFdy(kmH));vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition);vec3 r1=cross(sy,normal),r2=cross(normal,sx);float fd=dot(sx,r1)*faceDirection;
+    vec3 gr=sign(fd)*(dH.x*r1+dH.y*r2);vec3 nn=normalize(abs(fd)*normal-gr*${wing?'.6':'.45*(1.-vMask)'});if(all(equal(nn,nn)))normal=nn;}`)
+   .replace('#include <opaque_fragment>',`{vec3 vv=normalize(vViewPosition);float rim=pow(1.-abs(dot(normal,vv)),3.);outgoingLight+=diffuseColor.rgb*vec3(.9,.25,.15)*rim*${wing?'.9':'.45*(1.-vMask)'};}
+   #include <opaque_fragment>`)};
+ m.customProgramCacheKey=()=>wing?'kmW3':'kmB3';
  return M(m,wing?0x8a6a68:0x9a948c)}
 export function attachKMesh(R){const buf=KM.bin;if(!buf)return false;
  const h=new Uint32Array(buf,0,4),nV=h[0],nB=h[1],nW=h[2];let o=16;const pos=new Float32Array(buf,o,nV*3);o+=nV*12;const c8=new Uint8Array(buf,o,nV*4);o+=nV*4;
  const ib=new Uint16Array(buf,o,nB);o+=nB*2;const iw=new Uint16Array(buf,o,nW);
- const col=new Float32Array(nV*3);for(let i=0;i<nV;i++){col[i*3]=(c8[i*4]/255)**2.2;col[i*3+1]=(c8[i*4+1]/255)**2.2;col[i*3+2]=(c8[i*4+2]/255)**2.2}
+ const col=new Float32Array(nV*3),kmk=new Float32Array(nV);for(let i=0;i<nV;i++){kmk[i]=c8[i*4+3]/255;col[i*3]=(c8[i*4]/255)**2.2;col[i*3+1]=(c8[i*4+1]/255)**2.2;col[i*3+2]=(c8[i*4+2]/255)**2.2}
  // 1) rig in its idle stance, then move every joint onto the mesh's own joints
  poseKalkutu(R,'idle',0,{});R.root.position.set(0,0,0);R.root.rotation.set(0,0,0);R.root.updateMatrixWorld(true);
  const put=(g,p)=>{g.parent.updateMatrixWorld(true);g.position.copy(g.parent.worldToLocal(p.clone()));g.updateMatrixWorld(true)};
@@ -144,7 +164,7 @@ export function attachKMesh(R){const buf=KM.bin;if(!buf)return false;
   for(const[b,A,C]of S){ab.subVectors(C,A);ap.subVectors(p,A);const t=Math.max(0,Math.min(1,ap.dot(ab)/ab.lengthSq()));const d=ap.addScaledVector(ab,-t).length();
    if(d<d1){if(b!==b1){b2=b1;d2=d1}b1=b;d1=d}else if(d<d2&&b!==b1){b2=b;d2=d}}
   let w1=1/Math.pow(d1+.01,4),w2=b2>=0?1/Math.pow(d2+.01,4):0;if(d2>d1*2.2)w2=0;const n=w1+w2;si[i*4]=b1;si[i*4+1]=Math.max(0,b2);sw[i*4]=w1/n;sw[i*4+1]=w2/n}
- const mk=(idx,wing)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const mk=(idx,wing)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setAttribute('kmask',new THREE.BufferAttribute(kmk,1));
   g.setIndex(new THREE.BufferAttribute(new Uint16Array(idx),1));g.computeVertexNormals();fixN(g);
   const wi=new Uint16Array(nV*4),ww=new Float32Array(nV*4);if(wing){for(let i=0;i<nV;i++){wi[i*4]=1;ww[i*4]=1}}else{wi.set(si);ww.set(sw)}
   g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(wi,4));g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(ww,4));
@@ -154,7 +174,8 @@ export function attachKMesh(R){const buf=KM.bin;if(!buf)return false;
  const keep=new Set();for(const W of[R.wingL,R.wingR])W.rt.traverse(q=>keep.add(q));R.tail.forEach(t=>t.traverse(q=>keep.add(q)));(R.eyes||[]).forEach(e=>keep.add(e));
  R.root.traverse(q=>{if(q.isMesh&&!q.isSkinnedMesh&&!keep.has(q))q.visible=false});
  const ep=[[-.042,.715,.44],[.042,.715,.44]];(R.eyes||[]).forEach((e,k)=>{e.position.copy(R.head.worldToLocal(KT(...ep[k])));e.scale.set(1.3,.7,1)});
- R.tail[0].position.copy(R.hips.worldToLocal(KT(0,-.02,-.05)));R.tail[0].rotation.x=2.35;R.tail.forEach(t=>t.children.forEach(q=>{if(q.isMesh)q.material=R.km_tail||(R.km_tail=M(new THREE.MeshStandardMaterial({color:0x5a3226,roughness:.7,map:TEX.skin.map}),0x9a948c))}));
+ R.tail[0].position.copy(R.hips.worldToLocal(KT(0,-.02,-.05)));R.tail[0].rotation.x=.55;const tm=body.material;R.tail.forEach((t,k)=>t.children.forEach(q=>{if(!q.isMesh)return;const g=q.geometry,n=g.attributes.position.count,c=new Float32Array(n*3),sh=1-k*.035;for(let i=0;i<n;i++){c[i*3]=.3*sh;c[i*3+1]=.13*sh;c[i*3+2]=.09*sh}g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setAttribute('kmask',new THREE.BufferAttribute(new Float32Array(n),1));q.material=tm}));
+ for(const W of[R.wingL,R.wingR]){W.mem.material.color.setRGB(.75,.07,.06);W.mem.material.emissive.setRGB(.06,.004,.003)}R.mats.mSkin.color.setRGB(.32,.17,.13);R.mats.mSkin.emissiveIntensity=.15;
  R.km={body,wing};return true}
 
 export function wingSkin(R){membrane(R.wingL,R.hips);membrane(R.wingR,R.hips)}
@@ -179,6 +200,11 @@ export function poseKalkutu(R,mode,t,o={}){
   R.neck.rotation.set(-.25,0,0);R.head.rotation.set(-.1,Math.sin(t*29)*.15,Math.sin(t*41)*.3);aL.sh.rotation.set(-1.7,0,-.55);aR.sh.rotation.set(-1.7,0,.55);aL.el.rotation.x=aR.el.rotation.x=-.35;spread=1}
  else if(mode==='stun'){R.hips.position.y=1.2;R.hips.rotation.x=-.05;setLeg(L,-.4,.9,-.6);setLeg(Rr,-.6,1.1,-.6);R.torso.rotation.set(-.15,.4,0);R.neck.rotation.set(.3,0,0);R.head.rotation.set(.2,-.6,.3);
   aL.sh.rotation.set(-2.4,0,-.4);aR.sh.rotation.set(-2.2,0,.5);aL.el.rotation.x=aR.el.rotation.x=-1.9;spread=.45;flap=Math.sin(t*30)*.2}
+ else if(mode==='attack'){// claw swipes: wind up high and wide, then rake down across the body, alternating hands
+  const sw=k=>{const q=((t*1.15+k)%1+1)%1;if(q<.42){const e=q/.42;return{x:-1.2-1.4*e*e,z:.35+.55*e,el:-.4-1.2*e,tw:-.25*e}}if(q<.58){const e=(q-.42)/.16;return{x:-2.6+2.3*e,z:.9-1.6*e,el:-1.6+1.4*e,tw:-.25+.7*e}}const e=(q-.58)/.42;return{x:-.3-.9*e,z:-.7+1.05*e,el:-.2-.2*e,tw:.45-.45*e}};
+  const a=sw(0),b=sw(.5);R.hips.position.y=1.12;R.hips.rotation.x=.25;setLeg(L,-.95,1.35,-.75,-.22);setLeg(Rr,-.35,1.2,-.85,.22);
+  R.torso.rotation.set(.55,a.tw-b.tw,Math.sin(t*7.2)*.06);R.neck.rotation.set(-.55,-(a.tw-b.tw)*.6,0);R.head.rotation.set(-.25,0,Math.sin(t*19)*.08);
+  aR.sh.rotation.set(a.x,0,a.z);aR.el.rotation.x=a.el;aL.sh.rotation.set(b.x,0,-b.z);aL.el.rotation.x=b.el;spread=.75;flap=Math.sin(t*4)*.25;o.jaw=o.jaw??.55+Math.sin(t*9)*.2}
  else{const run=mode==='run',walk=mode==='walk'||run,A=run?.7:walk?.45:.04;
   R.hips.position.y=(run?1.2:1.28)+Math.abs(c)*(walk?.05:0);R.hips.rotation.x=run?.3:.12;
   setLeg(L,-.5+s*A,1.1+Math.max(0,c)*A*1.1,-.75-Math.max(0,-c)*A*.4,-.06);setLeg(Rr,-.5-s*A,1.1+Math.max(0,-c)*A*1.1,-.75-Math.max(0,c)*A*.4,.06);
@@ -188,7 +214,7 @@ export function poseKalkutu(R,mode,t,o={}){
  if(tw.on){R.head.rotation.z+=tw.roll||0;R.head.rotation.x+=tw.pitch||0;R.neck.rotation.y+=tw.yaw||0;R.torso.rotation.z+=tw.lean||0;aL.sh.rotation.x+=tw.armL||0;aR.sh.rotation.x+=tw.armR||0;spread=Math.max(spread,tw.wing||0)}
  if(o.shake)R.head.rotation.z+=Math.sin(t*46)*.35*o.shake;
  R.jaw.rotation.x=o.jaw??(mode==='scare'?.85:tw.on?tw.jaw||0:.06);
- for(let k=0;k<R.tail.length;k++){R.tail[k].rotation.z=Math.sin(t*1.6-k*.5)*.18*(mode==='fly'?.3:1);if(k)R.tail[k].rotation.x=mode==='fly'?.02:mode==='sit'?.22:.12}
+ for(let k=0;k<R.tail.length;k++){R.tail[k].rotation.z=Math.sin(t*1.6-k*.5)*.18*(mode==='fly'?.3:1);if(k)R.tail[k].rotation.x=R.km?(mode==='fly'?.04:mode==='sit'?.05:.1+Math.sin(t*1.1-k*.4)*.03):(mode==='fly'?.02:mode==='sit'?.22:.12);if(!k&&R.km)R.tail[0].rotation.x=mode==='fly'?1.25:mode==='sit'?1.35:.55}
  for(const W of[R.wingL,R.wingR]){const sd=W.side,sp=Math.min(1,spread),f=flap*.9;
   W.hu.rotation.set(-.35*(1-sp)+.1,0,sd*((Math.PI-.45)*(1-sp)+(1.75+f*.6)*sp));
   W.fo.rotation.set(.2*(1-sp),0,-sd*((Math.PI-.35)*(1-sp)+(.35-f*.3)*sp));

@@ -439,6 +439,7 @@ function kUpdate(dt){
  const ox=K.pos.x,oz=K.pos.z;if(spd>0)kMove(dt,spd,direct);const mv=Math.hypot(K.pos.x-ox,K.pos.z-oz)/Math.max(dt,1e-4);
  if((mode==='walk'||mode==='run')&&mv<.25)mode='idle';if(mode==='run'&&mv<2.4)mode='walk';
  K.loco=(K.loco||0)+dt*(mode==='run'?mv/4.3:mode==='walk'?mv/1.6:1);
+ if(K.state==='chase'&&d<2.8&&mode!=='fly'&&!(K.stun>0)){mode='attack';const q=((K.anim.t*1.15)%.5)/.5;if(q>=.84&&(K.swq||0)<.84){AU.S.swipe(relPan(K.pos));if(d<2)G.shake=Math.max(G.shake,.25)}K.swq=q}
  kSync();K.blend=true;kAnim(dt,mode,mode==='stun',{},mode==='walk'||mode==='run'?K.loco:undefined);K.blend=false;
  // sounds
  const pan=relPan(K.pos),vol=clamp(1.6/(1+d*d*.04),0,.6);
@@ -716,13 +717,16 @@ function makeModel(n){if(n==='kalkutu'){const r=MD.buildKalkutu();r.root.userDat
  const g=MD.buildItem(n);g.scale.setScalar(n==='rope'?4:n==='battery'?14:n==='key'?6:n==='glowstick'?7:5);return g}
 function showModel(i){VW.cur=i;if(VW.obj)viewScene.remove(VW.obj);const n=VW.list[i];VW.obj=VW.cache[n]||(VW.cache[n]=makeModel(n));viewScene.add(VW.obj);MD.setLook(VW.obj,VW.look);
  const b=new THREE.Box3().setFromObject(VW.obj),s=b.getSize(new V3());VW.obj.position.y-=b.min.y;VW.dist=Math.max(s.x,s.y,s.z)*1.9+.4;VW.h=s.y*.5;$('vName').textContent=T().models_list[n];
- [...$('vList').children].forEach((c,k)=>c.classList.toggle('on',k===i))}
+ [...$('vList').children].forEach((c,k)=>c.classList.toggle('on',k===i));drawPoses(n==='kalkutu')}
+const POSES=['idle','walk','run','attack','fly','sit'],POSE_L={en:['Idle','Walk','Run','Attack','Fly','Sit'],hi:['खड़ा','चलना','दौड़ना','हमला','उड़ना','बैठना']};
+function drawPoses(on){const el=$('vPoses');el.classList.toggle('hide',!on);if(!on){VW.pose='idle';return}el.innerHTML='';POSES.forEach((m,k)=>{const b=document.createElement('button');b.textContent=(POSE_L[LANG]||POSE_L.en)[k];b.classList.toggle('on',(VW.pose||'idle')===m);
+ b.onclick=e=>{e.stopPropagation();VW.pose=m;if(m==='attack')AU.S.growl&&AU.S.growl(.3,0);drawPoses(true)};el.appendChild(b)})}
 function buildViewerList(){const el=$('vList');el.innerHTML='';VW.list.forEach((n,i)=>{const b=document.createElement('button');b.textContent=T().models_list[n];b.onclick=()=>{showModel(i);b.scrollIntoView({inline:'center',behavior:'smooth'})};el.appendChild(b)})}
 function setLookMode(m){VW.look=m;$('vClay').classList.toggle('on',m==='clay');$('vTex').classList.toggle('on',m==='tex');if(VW.obj)MD.setLook(VW.obj,m)}
 $('vClay').onclick=()=>setLookMode('clay');$('vTex').onclick=()=>setLookMode('tex');
 function openViewer(){viewerSetup();G.mode='viewer';$('home').classList.add('hide');$('viewer').classList.remove('hide');rpass.scene=viewScene;rpass.camera=vcam;buildViewerList();showModel(VW.cur);setLookMode(VW.look)}
 function viewerUpdate(dt){VW.t+=dt;if(!VW.drag)VW.ry+=dt*.25;const d=VW.dist;vcam.position.set(Math.sin(VW.ry)*Math.cos(VW.rx)*d,VW.h+Math.sin(VW.rx)*d,Math.cos(VW.ry)*Math.cos(VW.rx)*d);vcam.lookAt(0,VW.h,0);
- const rig=VW.obj&&VW.obj.userData.rig;if(rig){K.anim.t+=0;const A=VW.anim||(VW.anim={t:0,tw:{on:false,until:0,next:1}});A.t+=dt;const tw=A.tw;if(tw.on){if((tw.until-=dt)<=0)tw.on=false}else if((tw.next-=dt)<=0){tw.on=true;tw.until=R(.2,.6);tw.next=R(1.5,3);Object.assign(tw,{roll:R(-.6,.6),pitch:R(-.4,.2),wing:R(0,1)<.5?1:.2,jaw:R(0,.7)})}MD.poseKalkutu(rig,window.__forceMode||'idle',A.t,{tw})}}
+ const rig=VW.obj&&VW.obj.userData.rig;if(rig){K.anim.t+=0;const A=VW.anim||(VW.anim={t:0,tw:{on:false,until:0,next:1}});A.t+=dt;const tw=A.tw;if(tw.on){if((tw.until-=dt)<=0)tw.on=false}else if((tw.next-=dt)<=0){tw.on=true;tw.until=R(.2,.6);tw.next=R(1.5,3);Object.assign(tw,{roll:R(-.6,.6),pitch:R(-.4,.2),wing:R(0,1)<.5?1:.2,jaw:R(0,.7)})}MD.poseKalkutu(rig,VW.pose||'idle',A.t,VW.pose==='idle'||!VW.pose?{tw}:{})}}
 $('bVBack').onclick=()=>{$('viewer').classList.add('hide');rpass.camera=camera;goHome()};
 
 /* ---------- input ---------- */
@@ -826,4 +830,4 @@ G.anim=[];requestAnimationFrame(frame);
 $('g').addEventListener('webglcontextlost',e=>{e.preventDefault();G.ctxLost=true;const s=G.mode==='play'?snapshot():null;if(s){G.save=s;store.set(SAVE_KEY,JSON.stringify(s))}
  try{sessionStorage.setItem('kalkutu.resume',G.mode==='play'||G.mode==='pause'||G.mode==='deadmenu'?'1':'')}catch(_){}$('loadTxt').textContent=LANG==='hi'?'ग्राफ़िक्स दोबारा शुरू हो रहे हैं…':'Restarting graphics…';$('load').classList.remove('hide');setTimeout(()=>location.reload(),900)});
 boot().catch(e=>{$('err').textContent='Error: '+e.message+'\n'+(e.stack||'').split('\n').slice(0,3).join('\n')});
-window.__G={PR,DL,OUT:()=>OUT,startPrologue,setNight,proAct,G,P,K,KR:()=>KR,CV,MD,takeItem,speedMul,startGame,defaultSave,reachCP,die,applySave,NV,ITEMS,openViewer,showModel,setLookMode,startStory,nextSlide,ST};
+window.__G={VW,PR,DL,OUT:()=>OUT,startPrologue,setNight,proAct,G,P,K,KR:()=>KR,CV,MD,takeItem,speedMul,startGame,defaultSave,reachCP,die,applySave,NV,ITEMS,openViewer,showModel,setLookMode,startStory,nextSlide,ST};

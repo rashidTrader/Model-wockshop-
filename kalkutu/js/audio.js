@@ -60,5 +60,6 @@ export const S={
  sizzle:(d=3)=>{noise(d,'highpass',3200,.6,.12,0,0,.3);for(let k=0;k<d*10;k++)noise(.02,'highpass',R(2500,6000),1,R(.02,.07),R(-.3,.3),Math.random()*d)},
  squeak:()=>{tone('sine',2400,3400,.08,.06);tone('sine',2600,1900,.1,.05,0,.1)},
  rustle:(v=.15)=>{for(let k=0;k<5;k++)noise(R(.05,.12),'bandpass',R(2500,5000),2,v*R(.4,1),R(-.5,.5),k*R(.04,.09))},
+ swipe:(p=0)=>{noise(.22,'bandpass',1400,1.2,.32,p,0,.02);noise(.16,'highpass',3500,1,.12,p,.03,.01);tone('sawtooth',220,90,.18,.05,p)},
  done:()=>{tone('sine',660,660,.16,.08);tone('sine',880,880,.22,.08,0,.13);tone('sine',1320,1320,.3,.05,0,.26)},
 };
